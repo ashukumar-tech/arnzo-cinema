@@ -30,9 +30,17 @@ export function SeoHead({
 }: SeoHeadProps) {
   const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
   const canonicalUrl = `${SITE_ORIGIN}${normalizedPath}`;
-  const fullOgImage = ogImageUrl.startsWith('http')
-    ? ogImageUrl
-    : `${SITE_ORIGIN}${ogImageUrl.startsWith('/') ? ogImageUrl : `/${ogImageUrl}`}`;
+  const resolveAbsoluteImage = (raw?: string): string => {
+    const candidate = !raw || raw.startsWith('data:') ? DEFAULT_OG_IMAGE : raw;
+    return candidate.startsWith('http')
+      ? candidate
+      : `${SITE_ORIGIN}${candidate.startsWith('/') ? candidate : `/${candidate}`}`;
+  };
+  const fullOgImage = resolveAbsoluteImage(ogImageUrl);
+  const fullPreloadImage =
+    preloadImageUrl && !preloadImageUrl.startsWith('data:')
+      ? resolveAbsoluteImage(preloadImageUrl)
+      : null;
 
   const schemaJson = jsonLd ? JSON.stringify(jsonLd) : null;
 
@@ -49,24 +57,18 @@ export function SeoHead({
         }
       />
       <link rel="canonical" href={canonicalUrl} />
-      {preloadImageUrl && (
-        <link
-          rel="preload"
-          as="image"
-          href={
-            preloadImageUrl.startsWith('http')
-              ? preloadImageUrl
-              : `${SITE_ORIGIN}${preloadImageUrl.startsWith('/') ? preloadImageUrl : `/${preloadImageUrl}`}`
-          }
-        />
+      {fullPreloadImage && (
+        <link rel="preload" as="image" href={fullPreloadImage} />
       )}
 
       <meta property="og:site_name" content="ARNZO Cinema" />
+      <meta property="og:locale" content="en_IN" />
       <meta property="og:type" content={ogType} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={fullOgImage} />
+      <meta property="og:image:alt" content={title} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="675" />
 

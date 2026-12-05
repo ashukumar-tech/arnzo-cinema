@@ -128,6 +128,7 @@ export function HomePage() {
           '@type': 'WebSite',
           name: 'ARNZO Cinema',
           url: `${SITE_ORIGIN}/`,
+          inLanguage: 'en-IN',
           description:
             'India movie & OTT release guide across Hindi, Bhojpuri, Tamil, Telugu, and Malayalam—with CBFC ratings and spoiler-safe ending breakdowns.',
           publisher: {
