@@ -48,6 +48,7 @@ export function HomePage() {
   const {
     movies: allMovies,
     language,
+    setLanguage,
     searchQuery,
     setSearchQuery,
     watchlistSlugs,
@@ -153,7 +154,33 @@ export function HomePage() {
         jsonLd={homeJsonLd}
       />
 
-      {/* Top Editorial Zone (#F8FAFC): MagazineHero OR Search Results H1 */}
+      {/* Indian Language Hub Strip (Unique to ARNZO Cinema) */}
+      <div className="border-b border-amber-200/70 bg-white/80">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 overflow-x-auto whitespace-nowrap">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#1E1B4B] shrink-0 mr-1">
+            Languages:
+          </span>
+          {(['All', 'Hindi', 'Bhojpuri', 'Tamil', 'Telugu', 'Malayalam'] as const).map((lang) => {
+            const active = language === lang;
+            return (
+              <button
+                key={lang}
+                type="button"
+                onClick={() => setLanguage(lang)}
+                className={`rounded-full px-3 py-1 text-xs font-bold transition-colors shrink-0 ${
+                  active
+                    ? 'bg-[#EA580C] text-white shadow-xs'
+                    : 'bg-amber-50/80 text-slate-700 border border-amber-200/70 hover:border-[#EA580C] hover:text-[#EA580C]'
+                }`}
+              >
+                {lang === 'All' ? 'All India' : lang}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Top Editorial Zone: MagazineHero OR Search Results H1 */}
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         {isHeroVisible ? (
           leadMovie ? (
@@ -162,12 +189,13 @@ export function HomePage() {
               secondaryMovies={secondaryMovies}
             />
           ) : (
-            <section className="py-10 text-center">
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <section className="py-12 text-center space-y-2">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B4B]">
                 ARNZO Cinema — India OTT &amp; Theatrical Guides
               </h1>
-              <p className="mt-2 text-sm text-slate-600">
-                No movie guides are published yet. Publish your first guide from the Admin Console.
+              <p className="text-sm text-slate-600 max-w-xl mx-auto">
+                Fresh Indian OTT schedules, CBFC verdicts, and spoiler-safe ending guides are being
+                prepared. Check back shortly.
               </p>
             </section>
           )

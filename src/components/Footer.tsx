@@ -25,7 +25,7 @@ export function Footer() {
   const { setSearchQuery } = useSite();
 
   return (
-    <footer className="mt-16 bg-[#0F172A] text-slate-300">
+    <footer className="mt-16 bg-[#1E1B4B] text-indigo-100/90 border-t-4 border-[#EA580C]">
       <div className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand Column */}
@@ -33,13 +33,13 @@ export function Footer() {
             <Link
               to="/"
               onClick={() => setSearchQuery('')}
-              className="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EF4444] rounded-md"
+              className="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C] rounded-md"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#DC2626] text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#EA580C] text-white">
                 <Ticket className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
               <span className="font-poster text-xl font-extrabold tracking-tight text-white">
-                ARNZO <span className="text-[#EF4444]">CINEMA</span>
+                ARNZO <span className="text-[#FB923C]">CINEMA</span>
               </span>
             </Link>
             <p className="text-xs font-mono-tabular text-slate-400">cinema.arnzo.com</p>
@@ -122,14 +122,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-800 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
+        <div className="mt-10 border-t border-indigo-900/80 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-indigo-200/80">
           <p>&copy; {new Date().getFullYear()} ARNZO Media Network. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <p>IT Rules 2021 &amp; DPDP Act 2023 Compliant · Official OTT &amp; CBFC Guides (Zero Piracy).</p>
-            <Link to="/admin" className="text-slate-500 hover:text-slate-300 transition-colors">
-              Admin
-            </Link>
-          </div>
+          <p>IT Rules 2021 &amp; DPDP Act 2023 Compliant · Official OTT &amp; CBFC Guides (Zero Piracy).</p>
         </div>
       </div>
     </footer>

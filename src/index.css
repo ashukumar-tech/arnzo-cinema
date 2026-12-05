@@ -7,9 +7,14 @@
 
   html {
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    background-color: #f8fafc;
+    background-color: #fffbf5;
     color: #0f172a;
     scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   .font-poster {

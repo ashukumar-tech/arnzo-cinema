@@ -166,9 +166,9 @@ VITE_ADMIN_UID=<your-firebase-uid>`}
             <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#DC2626] text-white shadow-xs">
               <Ticket className="w-5 h-5" />
             </div>
-            <h1 className="text-xl font-extrabold text-slate-900">ARNZO Movies Admin</h1>
+            <h1 className="text-xl font-extrabold text-slate-900">ARNZO Cinema Admin</h1>
             <p className="text-xs text-slate-500">
-              Sign in with an authorized Firebase UID (<code className="font-mono">VITE_ADMIN_UID</code>)
+              Sign in with an authorized editor account to continue.
             </p>
           </div>
 
@@ -250,15 +250,15 @@ VITE_ADMIN_UID=<your-firebase-uid>`}
           <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-red-50 text-[#DC2626]">
             <ShieldAlert className="w-6 h-6" />
           </div>
-          <h1 className="text-lg font-extrabold text-slate-900">Unauthorized UID</h1>
+          <h1 className="text-lg font-extrabold text-slate-900">Access Denied</h1>
           <p className="text-sm text-slate-600">
             Signed in as <strong className="text-slate-900">{user.email ?? 'user'}</strong>, but
-            your Firebase UID is not listed in <code className="font-mono text-xs">VITE_ADMIN_UID</code>.
+            this account does not have editor access.
           </p>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-left space-y-2">
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              Your Firebase UID (paste into VITE_ADMIN_UID)
+              Account Reference ID
             </p>
             <div className="flex items-center gap-2">
               <code className="flex-1 truncate rounded bg-white border border-slate-200 px-2.5 py-1.5 font-mono text-xs text-slate-900 select-all">

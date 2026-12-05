@@ -210,27 +210,28 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white shadow-xs">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-3 sm:gap-4 lg:gap-8">
+    <header className="sticky top-0 z-40 border-b border-amber-200/70 bg-white/95 backdrop-blur-xs shadow-xs">
+      <div className="h-1 w-full bg-gradient-to-r from-[#EA580C] via-[#F59E0B] to-[#1E1B4B]" />
+      <div className="mx-auto max-w-[1320px] px-3 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-2 sm:gap-4 xl:gap-8">
           {/* Brand Logo Link */}
           <Link
             to="/"
             onClick={handleLinkClick}
-            className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]"
+            className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#DC2626] text-white shadow-xs">
-              <Ticket className="w-4 h-4" aria-hidden="true" />
+            <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#EA580C] text-white shadow-xs">
+              <Ticket className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
             </span>
-            <span className="font-poster text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
-              ARNZO <span className="text-[#DC2626]">CINEMA</span>
+            <span className="font-poster text-lg sm:text-2xl font-extrabold tracking-tight text-[#1E1B4B]">
+              ARNZO <span className="text-[#EA580C]">CINEMA</span>
             </span>
           </Link>
 
           {/* Primary Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-6 text-sm font-semibold"
+            className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-semibold"
           >
             {NAV_LINKS.map((item) => {
               const isActive = location.pathname === item.to;
@@ -503,9 +504,9 @@ export function Navbar() {
               }}
               aria-expanded={mobileSearchOpen}
               aria-label="Toggle movie search"
-              className={`md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] ${
+              className={`md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] ${
                 mobileSearchOpen || searchQuery
-                  ? 'border-[#DC2626] bg-red-50 text-[#DC2626]'
+                  ? 'border-[#EA580C] bg-orange-50 text-[#EA580C]'
                   : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
               }`}
             >
@@ -524,7 +525,7 @@ export function Navbar() {
               }}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
-              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]"
+              className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
             >
               {mobileMenuOpen ? (
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -678,7 +679,7 @@ export function Navbar() {
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-slate-200 py-3 bg-white">
-            <nav aria-label="Mobile navigation" className="flex flex-wrap gap-2">
+            <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-2">
               {NAV_LINKS.map((item) => {
                 const isActive = location.pathname === item.to;
                 return (
@@ -687,9 +688,9 @@ export function Navbar() {
                     to={item.to}
                     onClick={handleLinkClick}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`rounded-full border px-3.5 py-2 min-h-[38px] inline-flex items-center text-xs font-semibold whitespace-nowrap ${
+                    className={`rounded-lg border px-3.5 py-2.5 min-h-[44px] inline-flex items-center justify-center text-xs font-semibold whitespace-nowrap ${
                       isActive
-                        ? 'border-[#DC2626] bg-[#DC2626] text-white'
+                        ? 'border-[#EA580C] bg-[#EA580C] text-white'
                         : 'border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-900'
                     }`}
                   >
