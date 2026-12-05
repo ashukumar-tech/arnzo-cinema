@@ -55,7 +55,8 @@ service cloud.firestore {
     }
 
     match /cinema_votes/{voteId} {
-      allow read: if true;
+      allow read: if request.auth != null &&
+        (resource == null || resource.data.uid == request.auth.uid);
       allow create: if request.auth != null &&
         voteId == (request.resource.data.slug + '_' + request.auth.uid) &&
         request.resource.data.uid == request.auth.uid &&
