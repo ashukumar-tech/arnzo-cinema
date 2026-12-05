@@ -12,11 +12,11 @@ import {
   Search,
   Shield,
   Tag,
-  Ticket,
   TrendingUp,
   User,
   X,
 } from 'lucide-react';
+import { ArnzoCinemaMark } from './BrandLogos';
 import { useSite } from '../context/SiteContext';
 import { getPopularSearchSuggestions } from '../data/movieRepository';
 import { isAuthorizedAdmin } from '../lib/firebase';
@@ -220,9 +220,7 @@ export function Navbar() {
             onClick={handleLinkClick}
             className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3]"
           >
-            <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#3730A3] text-white shadow-xs">
-              <Ticket className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
-            </span>
+            <ArnzoCinemaMark className="h-7 w-7 sm:h-8 sm:w-8 shrink-0" />
             <span className="font-poster text-lg sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">
               ARNZO <span className="text-[#3730A3]">CINEMA</span>
             </span>

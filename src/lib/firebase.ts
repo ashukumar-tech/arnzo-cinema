@@ -14,7 +14,7 @@ function readEnv(key: string): string {
 }
 
 export const FIREBASE_PROJECT_ID =
-  readEnv('VITE_FIREBASE_PROJECT_ID') || readEnv('FIREBASE_PROJECT_ID') || 'arnzo-movies';
+  readEnv('VITE_FIREBASE_PROJECT_ID') || readEnv('FIREBASE_PROJECT_ID') || '';
 
 export const ADMIN_UIDS: string[] = readEnv('VITE_ADMIN_UID')
   .split(',')

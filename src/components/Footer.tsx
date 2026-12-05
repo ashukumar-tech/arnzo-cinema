@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ExternalLink, Rss, Ticket } from 'lucide-react';
+import { ExternalLink, Rss } from 'lucide-react';
+import { ArnzoCinemaMark } from './BrandLogos';
 import { useSite } from '../context/SiteContext';
 
 const SECTION_LINKS = [
@@ -35,9 +36,7 @@ export function Footer() {
               onClick={() => setSearchQuery('')}
               className="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-md"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#3730A3] text-white">
-                <Ticket className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
+              <ArnzoCinemaMark className="h-7 w-7 shrink-0" />
               <span className="font-poster text-xl font-extrabold tracking-tight text-white">
                 ARNZO <span className="text-indigo-300">CINEMA</span>
               </span>

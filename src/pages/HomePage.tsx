@@ -7,12 +7,10 @@ import {
   CalendarClock,
   ChevronDown,
   ChevronUp,
-  Clapperboard,
   Film,
   ShieldCheck,
-  Sparkles,
-  Tv,
 } from 'lucide-react';
+import { OTT_DIRECTORY_ITEMS, OttBrandMark } from '../components/BrandLogos';
 import { EndingGuideCard } from '../components/EndingGuideCard';
 import { MagazineHero } from '../components/MagazineHero';
 import { getPlatformIdForFilter, PlatformIcon } from '../components/PlatformIcon';
@@ -202,37 +200,39 @@ export function HomePage() {
               secondaryMovies={secondaryMovies}
             />
           ) : (
-            <section className="py-8 sm:py-12 space-y-8">
-              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#1E1B4B] p-6 sm:p-10 text-white shadow-lg border border-indigo-900/50">
+            <section className="py-8 sm:py-10 space-y-6">
+              <div className="rounded-xl border border-slate-200 border-t-4 border-t-[#3730A3] bg-white p-6 sm:p-9 shadow-xs">
                 <div className="max-w-3xl space-y-4">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-bold text-indigo-200">
-                    <ShieldCheck className="w-3.5 h-3.5 text-indigo-300" aria-hidden="true" />
-                    <span>IT Rules 2021 &amp; CBFC Verified · Official India OTT Directory</span>
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    <span className="inline-flex items-center gap-1.5 text-[#3730A3]">
+                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>IT Rules 2021 &amp; CBFC Verified</span>
+                    </span>
+                    <span aria-hidden="true" className="text-slate-300">
+                      ·
+                    </span>
+                    <span>Official India OTT Directory</span>
                   </div>
-                  <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight [text-wrap:balance]">
+
+                  <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] leading-tight [text-wrap:balance]">
                     India&apos;s Official OTT Schedules, CBFC Ratings &amp; Spoiler-Safe Ending Guides
                   </h1>
-                  <p className="text-sm sm:text-base text-indigo-100/90 leading-relaxed max-w-2xl">
-                    Verified release dates across JioCinema, Disney+ Hotstar, Netflix India, Prime
-                    Video, SonyLIV, ZEE5, and Indian theaters—in Hindi, Bhojpuri, Tamil, Telugu,
-                    and Malayalam.
+
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                    Verified release dates across Netflix India, Prime Video, Disney+ Hotstar,
+                    JioCinema, SonyLIV, ZEE5, and Indian theaters—in Hindi, Bhojpuri, Tamil,
+                    Telugu, and Malayalam.
                   </p>
-                  <div className="pt-2 flex flex-wrap gap-2">
-                    {[
-                      { label: 'JioCinema', id: 'jiocinema' as const },
-                      { label: 'Disney+ Hotstar', id: 'hotstar' as const },
-                      { label: 'Netflix India', id: 'netflix' as const },
-                      { label: 'Prime Video India', id: 'prime' as const },
-                      { label: 'SonyLIV', id: 'sonyliv' as const },
-                      { label: 'ZEE5', id: 'zee5' as const },
-                    ].map((ott) => (
+
+                  <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                    {OTT_DIRECTORY_ITEMS.map((ott) => (
                       <Link
                         key={ott.id}
                         to="/ott-releases"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-[#3730A3] border border-white/15 px-3 py-1.5 text-xs font-bold text-white transition-colors"
+                        className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50/70 hover:border-[#3730A3] hover:bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 transition-colors"
                       >
-                        <PlatformIcon platformId={ott.id} className="w-3.5 h-3.5 shrink-0" />
-                        <span>{ott.label}</span>
+                        <OttBrandMark platformId={ott.id} className="w-4 h-4 shrink-0" />
+                        <span>{ott.name}</span>
                       </Link>
                     ))}
                   </div>
@@ -242,53 +242,50 @@ export function HomePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {[
                   {
+                    index: '01',
                     to: '/ott-releases',
                     title: 'OTT Releases',
                     desc: 'New Hindi & regional premieres streaming legally in India.',
-                    icon: Tv,
                   },
                   {
+                    index: '02',
                     to: '/ending-explained',
                     title: 'Ending Explained',
                     desc: 'Spoiler-guarded post-credits & climax breakdowns.',
-                    icon: Sparkles,
                   },
                   {
+                    index: '03',
                     to: '/box-office',
                     title: 'Box Office & Theaters',
                     desc: 'PVR/INOX theatrical windows, IMAX specs & INR updates.',
-                    icon: Clapperboard,
                   },
                   {
+                    index: '04',
                     to: '/coming-soon',
                     title: 'Coming Soon',
                     desc: 'Upcoming pan-India theatrical & OTT calendar.',
-                    icon: CalendarClock,
                   },
-                ].map((card) => {
-                  const Icon = card.icon;
-                  return (
-                    <Link
-                      key={card.to}
-                      to={card.to}
-                      className="group rounded-xl border border-slate-200 bg-white p-5 shadow-xs hover:border-[#3730A3] transition-colors flex flex-col justify-between gap-3"
-                    >
-                      <div className="space-y-2">
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-[#3730A3]">
-                          <Icon className="w-4 h-4" aria-hidden="true" />
-                        </span>
-                        <h2 className="text-base font-extrabold text-[#0F172A] group-hover:text-[#3730A3] transition-colors">
-                          {card.title}
-                        </h2>
-                        <p className="text-xs text-slate-600 leading-relaxed">{card.desc}</p>
-                      </div>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#3730A3]">
-                        <span>Explore Section</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                ].map((card) => (
+                  <Link
+                    key={card.to}
+                    to={card.to}
+                    className="group rounded-xl border border-slate-200 bg-white p-5 shadow-xs hover:border-[#3730A3] transition-colors flex flex-col justify-between gap-4"
+                  >
+                    <div className="space-y-1.5">
+                      <span className="font-mono-tabular text-[11px] font-bold tracking-wider text-slate-400">
+                        SECTION {card.index}
                       </span>
-                    </Link>
-                  );
-                })}
+                      <h2 className="text-base font-extrabold text-[#0F172A] group-hover:text-[#3730A3] transition-colors">
+                        {card.title}
+                      </h2>
+                      <p className="text-xs text-slate-600 leading-relaxed">{card.desc}</p>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#3730A3]">
+                      <span>Explore Section</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                  </Link>
+                ))}
               </div>
 
               <p className="text-center text-xs text-slate-500">

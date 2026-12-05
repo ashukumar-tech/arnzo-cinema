@@ -23,12 +23,12 @@ import {
   Rocket,
   Search,
   Settings,
-  Ticket,
   Trash2,
   Upload,
 } from 'lucide-react';
 import { AdminGuard } from '../components/AdminGuard';
 import { AdminMovieEditor, createBlankMovieGuide } from '../components/AdminMovieEditor';
+import { ArnzoCinemaMark } from '../components/BrandLogos';
 import { SeoHead } from '../components/SeoHead';
 import { MOCK_MOVIES } from '../data/mockMovies';
 import { CLOUDFLARE_DEPLOY_HOOK_URL, getFirestoreDb } from '../lib/firebase';
@@ -329,12 +329,10 @@ function AdminDashboardShell({
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white shadow-xs">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <Link to="/" className="inline-flex items-center gap-2 font-poster text-lg font-extrabold">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#DC2626] text-white">
-                <Ticket className="w-4 h-4" />
-              </span>
+            <Link to="/" className="inline-flex items-center gap-2.5 font-poster text-lg font-extrabold">
+              <ArnzoCinemaMark className="h-8 w-8 shrink-0" />
               <span>
-                ARNZO CINEMA <span className="text-[#DC2626]">ADMIN</span>
+                ARNZO CINEMA <span className="text-[#3730A3]">ADMIN</span>
               </span>
             </Link>
             <span className="hidden sm:inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">

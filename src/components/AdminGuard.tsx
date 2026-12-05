@@ -135,14 +135,14 @@ export function AdminGuard({ children }: AdminGuardProps) {
           </div>
           <p className="text-sm text-slate-600 leading-relaxed">
             To use the <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">/admin</code>{' '}
-            dashboard, add your <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">arnzo-movies</code>{' '}
+            dashboard, add your <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">cinema-arnzo</code>{' '}
             Firebase web app credentials to <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">.env.local</code>{' '}
             (and Cloudflare Pages environment variables):
           </p>
           <pre className="rounded-lg bg-slate-900 text-slate-100 p-3.5 text-xs overflow-x-auto">
-{`VITE_FIREBASE_PROJECT_ID=arnzo-movies
+{`VITE_FIREBASE_PROJECT_ID=cinema-arnzo
 VITE_FIREBASE_API_KEY=...
-VITE_FIREBASE_AUTH_DOMAIN=arnzo-movies.firebaseapp.com
+VITE_FIREBASE_AUTH_DOMAIN=cinema-arnzo.firebaseapp.com
 VITE_FIREBASE_APP_ID=...
 VITE_ADMIN_UID=<your-firebase-uid>`}
           </pre>
