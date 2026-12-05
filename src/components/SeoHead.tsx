@@ -9,6 +9,7 @@ interface SeoHeadProps {
   canonicalPath: string;
   ogType?: 'website' | 'article';
   ogImageUrl?: string;
+  preloadImageUrl?: string;
   publishedAtIso?: string;
   updatedAtIso?: string;
   noIndex?: boolean;
@@ -21,6 +22,7 @@ export function SeoHead({
   canonicalPath,
   ogType = 'website',
   ogImageUrl = DEFAULT_OG_IMAGE,
+  preloadImageUrl,
   publishedAtIso,
   updatedAtIso,
   noIndex = false,
@@ -47,6 +49,17 @@ export function SeoHead({
         }
       />
       <link rel="canonical" href={canonicalUrl} />
+      {preloadImageUrl && (
+        <link
+          rel="preload"
+          as="image"
+          href={
+            preloadImageUrl.startsWith('http')
+              ? preloadImageUrl
+              : `${SITE_ORIGIN}${preloadImageUrl.startsWith('/') ? preloadImageUrl : `/${preloadImageUrl}`}`
+          }
+        />
+      )}
 
       <meta property="og:site_name" content="ARNZO Cinema" />
       <meta property="og:type" content={ogType} />

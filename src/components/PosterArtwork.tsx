@@ -87,9 +87,24 @@ export function PosterArtwork({
   sizes,
   className = '',
 }: PosterArtworkProps) {
-  const palette = POSTER_THEMES[movie.artworkId];
+  const palette = POSTER_THEMES[movie.artworkId] ?? POSTER_THEMES['meridian-zero'];
   const isPoster = variant === 'poster';
-  const assetSrc = `/src/assets/images/${isPoster ? 'posters' : 'guides'}/${movie.artworkId}.webp`;
+  const customPosterSrc = isPoster ? movie.posterImageUrl : undefined;
+  const customLandscapeSrc =
+    !isPoster &&
+    movie.ogImageUrl &&
+    (movie.ogImageUrl.startsWith('data:image/') ||
+      movie.ogImageUrl.startsWith('/images/guides/') ||
+      movie.ogImageUrl.startsWith('http'))
+      ? movie.ogImageUrl
+      : undefined;
+  const assetSrc =
+    customPosterSrc ??
+    customLandscapeSrc ??
+    `/src/assets/images/${isPoster ? 'posters' : 'guides'}/${movie.artworkId}.webp`;
+  const effectiveAlt =
+    (isPoster ? movie.posterAlt : movie.heroAlt) ||
+    `${movie.title} ${isPoster ? 'theatrical poster' : 'widescreen guide'} artwork`;
   const effectiveSizes =
     sizes ??
     (isPoster
@@ -104,9 +119,9 @@ export function PosterArtwork({
     >
       <Image
         src={assetSrc}
-        alt={`${movie.title} ${isPoster ? 'theatrical poster' : 'widescreen guide'} artwork`}
-        width={isPoster ? 800 : 1200}
-        height={isPoster ? 1200 : 675}
+        alt={effectiveAlt}
+        width={isPoster ? 600 : 1200}
+        height={isPoster ? 900 : 675}
         sizes={effectiveSizes}
         priority={priority}
         containerClassName="absolute inset-0 h-full w-full"

@@ -20,8 +20,12 @@ import {
   PlatformEntry,
   PlatformId,
   PosterArtworkId,
+  SceneImage,
 } from '../types/movie';
-import { compressGuideImageTo1200x675 } from '../utils/imageCompressor';
+import {
+  compressGuideImageTo1200x675,
+  compressPosterImageTo600x900,
+} from '../utils/imageCompressor';
 
 interface AdminMovieEditorProps {
   initialMovie: MovieGuide;
@@ -196,11 +200,69 @@ export function AdminMovieEditor({
       const result = await compressGuideImageTo1200x675(file);
       setMovie((prev) => ({ ...prev, ogImageUrl: result.dataUrl }));
       setImageStats(
-        `Compressed to ${result.width}x${result.height} WebP (${(result.bytes / 1024).toFixed(1)} KB, q=${result.quality})`
+        `Hero compressed to ${result.width}x${result.height} WebP (${(result.bytes / 1024).toFixed(1)} KB, q=${result.quality})`
       );
     } catch (err) {
-      setImageError(err instanceof Error ? err.message : 'Failed to compress image.');
+      setImageError(err instanceof Error ? err.message : 'Failed to compress hero image.');
     }
+  };
+
+  const handlePosterUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setImageError(null);
+    setImageStats(null);
+    try {
+      const result = await compressPosterImageTo600x900(file);
+      setMovie((prev) => ({ ...prev, posterImageUrl: result.dataUrl }));
+      setImageStats(
+        `Poster compressed to ${result.width}x${result.height} WebP (${(result.bytes / 1024).toFixed(1)} KB, q=${result.quality})`
+      );
+    } catch (err) {
+      setImageError(err instanceof Error ? err.message : 'Failed to compress poster image.');
+    }
+  };
+
+  const handleSceneUpload = async (index: 0 | 1, e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setImageError(null);
+    setImageStats(null);
+    try {
+      const result = await compressGuideImageTo1200x675(file);
+      setMovie((prev) => {
+        const nextScenes: SceneImage[] = [...(prev.sceneImages ?? [])];
+        const existing = nextScenes[index] ?? { url: '', alt: '', caption: '' };
+        nextScenes[index] = {
+          ...existing,
+          url: result.dataUrl,
+          alt: existing.alt || `${prev.title} scene ${index + 1}`,
+        };
+        return { ...prev, sceneImages: nextScenes.filter((s) => s.url || s.alt || s.caption) };
+      });
+      setImageStats(
+        `Scene ${index + 1} compressed to ${result.width}x${result.height} WebP (${(result.bytes / 1024).toFixed(1)} KB, q=${result.quality})`
+      );
+    } catch (err) {
+      setImageError(err instanceof Error ? err.message : 'Failed to compress scene image.');
+    }
+  };
+
+  const updateSceneField = (index: 0 | 1, patch: Partial<SceneImage>) => {
+    setMovie((prev) => {
+      const nextScenes: SceneImage[] = [...(prev.sceneImages ?? [])];
+      const existing = nextScenes[index] ?? { url: '', alt: '', caption: '' };
+      nextScenes[index] = { ...existing, ...patch };
+      return { ...prev, sceneImages: nextScenes };
+    });
+  };
+
+  const removeSceneImage = (index: 0 | 1) => {
+    setMovie((prev) => {
+      const nextScenes = [...(prev.sceneImages ?? [])];
+      nextScenes.splice(index, 1);
+      return { ...prev, sceneImages: nextScenes };
+    });
   };
 
   const updateOttField = <K extends keyof IndiaOttSchedule>(
@@ -660,22 +722,17 @@ export function AdminMovieEditor({
         </div>
       </section>
 
-      {/* Section 2: 1200x675 Discover Image Compressor */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+      {/* Section 2: Multi-Photo Media Manager */}
+      <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
-          <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-900">
-            2. Discover Banner Image (1200×675 WebP, 50–150 KB)
-          </h3>
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800">
-            <ImagePlus className="w-3.5 h-3.5" />
-            <span>Upload &amp; Compress Image</span>
-            <input
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              onChange={handleImageUpload}
-              className="hidden"
-            />
-          </label>
+          <div>
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-900">
+              2. Multi-Photo Media Manager (Hero + Poster + 2 Scene Photos)
+            </h3>
+            <p className="text-[11px] text-slate-500">
+              All uploads auto-compress to WebP (50–150 KB) and extract to static files during SSG build.
+            </p>
+          </div>
         </div>
 
         {imageStats && (
@@ -689,31 +746,179 @@ export function AdminMovieEditor({
           </p>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              `ogImageUrl` (Data URI or `/images/guides/...` path)
-            </label>
-            <input
-              type="text"
-              value={movie.ogImageUrl}
-              onChange={(e) => setMovie((p) => ({ ...p, ogImageUrl: e.target.value }))}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono"
-            />
-            <p className="mt-1.5 text-[11px] text-slate-500">
-              Uploaded images are auto-cropped to 1200×675 WebP (&lt;200 KB) and extracted to{' '}
-              <code>/images/guides/&lt;slug&gt;-16x9.webp</code> during SSG build.
-            </p>
+        {/* 2A: Hero Banner 1200x675 */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start rounded-lg border border-slate-200 bg-slate-50/60 p-4">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-slate-800">1) Hero Banner (1200×675, 16:9)</span>
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800">
+                <ImagePlus className="w-3.5 h-3.5" />
+                <span>Upload Hero</span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handleImageUpload}
+                  className="hidden"
+                />
+              </label>
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                Hero Image URL (`ogImageUrl`)
+              </label>
+              <input
+                type="text"
+                value={movie.ogImageUrl}
+                onChange={(e) => setMovie((p) => ({ ...p, ogImageUrl: e.target.value }))}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                Hero Alt Text (`heroAlt`)
+              </label>
+              <input
+                type="text"
+                value={movie.heroAlt ?? ''}
+                placeholder={`${movie.title} official banner`}
+                onChange={(e) => setMovie((p) => ({ ...p, heroAlt: e.target.value }))}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              />
+            </div>
           </div>
           <div className="aspect-video w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
             {movie.ogImageUrl && (
               <img
                 src={movie.ogImageUrl}
-                alt="16:9 Discover preview"
+                alt={movie.heroAlt || '16:9 Discover preview'}
                 className="h-full w-full object-cover"
               />
             )}
           </div>
+        </div>
+
+        {/* 2B: Poster 600x900 */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start rounded-lg border border-slate-200 bg-slate-50/60 p-4">
+          <div className="md:col-span-2 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-slate-800">2) Vertical Poster (600×900, 2:3)</span>
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800">
+                <ImagePlus className="w-3.5 h-3.5" />
+                <span>Upload Poster</span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handlePosterUpload}
+                  className="hidden"
+                />
+              </label>
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                Poster Image URL (`posterImageUrl`)
+              </label>
+              <input
+                type="text"
+                value={movie.posterImageUrl ?? ''}
+                placeholder="Optional custom 2:3 poster (falls back to artwork)"
+                onChange={(e) => setMovie((p) => ({ ...p, posterImageUrl: e.target.value }))}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                Poster Alt Text (`posterAlt`)
+              </label>
+              <input
+                type="text"
+                value={movie.posterAlt ?? ''}
+                placeholder={`${movie.title} poster`}
+                onChange={(e) => setMovie((p) => ({ ...p, posterAlt: e.target.value }))}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              />
+            </div>
+          </div>
+          <div className="aspect-[2/3] w-32 mx-auto overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+            {movie.posterImageUrl && (
+              <img
+                src={movie.posterImageUrl}
+                alt={movie.posterAlt || '2:3 Poster preview'}
+                className="h-full w-full object-cover"
+              />
+            )}
+          </div>
+        </div>
+
+        {/* 2C: Up to 2 In-Article Scene Images */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {([0, 1] as const).map((idx) => {
+            const scene = movie.sceneImages?.[idx];
+            return (
+              <div
+                key={idx}
+                className="rounded-lg border border-slate-200 bg-slate-50/60 p-4 space-y-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-slate-800">
+                    {idx === 0 ? '3) Scene Photo #1 (Plot Guide)' : '4) Scene Photo #2 (Ending Section)'}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    {scene?.url && (
+                      <button
+                        type="button"
+                        onClick={() => removeSceneImage(idx)}
+                        className="rounded border border-red-200 bg-red-50 px-2 py-1 text-[11px] font-bold text-red-700 hover:bg-red-100"
+                      >
+                        Remove
+                      </button>
+                    )}
+                    <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-slate-800">
+                      <ImagePlus className="w-3 h-3" />
+                      <span>Upload</span>
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={(e) => handleSceneUpload(idx, e)}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                {scene?.url && (
+                  <div className="aspect-video w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+                    <img
+                      src={scene.url}
+                      alt={scene.alt || `Scene ${idx + 1} preview`}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                )}
+
+                <input
+                  type="text"
+                  value={scene?.url ?? ''}
+                  placeholder="Scene image URL or data URI"
+                  onChange={(e) => updateSceneField(idx, { url: e.target.value })}
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-mono"
+                />
+                <input
+                  type="text"
+                  value={scene?.alt ?? ''}
+                  placeholder="Scene alt text"
+                  onChange={(e) => updateSceneField(idx, { alt: e.target.value })}
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                />
+                <input
+                  type="text"
+                  value={scene?.caption ?? ''}
+                  placeholder="Editorial caption (optional)"
+                  onChange={(e) => updateSceneField(idx, { caption: e.target.value })}
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                />
+              </div>
+            );
+          })}
         </div>
       </section>
 

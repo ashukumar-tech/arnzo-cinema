@@ -83,14 +83,17 @@ function matchesOttFilter(movie: MovieGuide, filter: PlatformFilter): boolean {
 }
 
 export function CategoryPage({ category }: CategoryPageProps) {
-  const { language } = useSite();
+  const { movies: allMovies, language } = useSite();
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('All');
 
   const meta = CATEGORY_META[category];
-  const categoryMovies = useMemo(() => getMoviesByCategory(category), [category]);
+  const categoryMovies = useMemo(
+    () => getMoviesByCategory(category, allMovies),
+    [allMovies, category]
+  );
   const criticsChoiceMovies = useMemo(
-    () => getCriticsChoiceByCategory(category, language),
-    [category, language]
+    () => getCriticsChoiceByCategory(category, language, allMovies),
+    [allMovies, category, language]
   );
 
   const visibleMovies = useMemo(() => {

@@ -3,16 +3,22 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { MovieDetailView } from '../components/MovieDetailView';
 import { SeoHead, SITE_ORIGIN } from '../components/SeoHead';
-import { getMovieBySlug } from '../data/movieRepository';
+import { useSite } from '../context/SiteContext';
 
 export function MovieGuidePage() {
   const { slug } = useParams<{ slug: string }>();
-  const movie = useMemo(() => (slug ? getMovieBySlug(slug) : undefined), [slug]);
+  const { movies } = useSite();
+  const movie = useMemo(
+    () => (slug ? movies.find((item) => item.slug === slug) : undefined),
+    [movies, slug]
+  );
 
   const jsonLd = useMemo(() => {
     if (!movie) return undefined;
     const movieUrl = `${SITE_ORIGIN}/movie/${movie.slug}`;
-    const fullImage = `${SITE_ORIGIN}${movie.ogImageUrl}`;
+    const fullImage = movie.ogImageUrl.startsWith('http')
+      ? movie.ogImageUrl
+      : `${SITE_ORIGIN}${movie.ogImageUrl}`;
 
     return {
       '@context': 'https://schema.org',
@@ -35,6 +41,16 @@ export function MovieGuidePage() {
             '@type': 'Person',
             name,
           })),
+          potentialAction: movie.availability.platforms
+            .filter((p) => p.accessType === 'Stream' || p.accessType === 'In Theaters')
+            .map((p) => ({
+              '@type': 'WatchAction',
+              target: {
+                '@type': 'EntryPoint',
+                urlTemplate: movieUrl,
+                name: `${p.name} (${p.releaseDate})`,
+              },
+            })),
         },
         {
           '@type': 'NewsArticle',
@@ -46,6 +62,10 @@ export function MovieGuidePage() {
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': movieUrl,
+          },
+          speakable: {
+            '@type': 'SpeakableSpecification',
+            cssSelector: ['h1', '.arnzo-quick-answer'],
           },
           author: {
             '@type': 'Organization',
@@ -115,6 +135,7 @@ export function MovieGuidePage() {
         canonicalPath={`/movie/${movie.slug}`}
         ogType="article"
         ogImageUrl={movie.ogImageUrl}
+        preloadImageUrl={movie.ogImageUrl}
         publishedAtIso={movie.publishedAtIso}
         updatedAtIso={movie.updatedAtIso}
         jsonLd={jsonLd}

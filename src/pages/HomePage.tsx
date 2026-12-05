@@ -1,16 +1,17 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, CalendarClock, ChevronDown, ChevronUp, Film } from 'lucide-react';
+import { ArrowLeft, Bookmark, CalendarClock, ChevronDown, ChevronUp, Film } from 'lucide-react';
 import { EndingGuideCard } from '../components/EndingGuideCard';
 import { MagazineHero } from '../components/MagazineHero';
 import { getPlatformIdForFilter, PlatformIcon } from '../components/PlatformIcon';
 import { PosterCard } from '../components/PosterCard';
 import { SeoHead, SITE_ORIGIN } from '../components/SeoHead';
 import { useSite } from '../context/SiteContext';
-import { getAllMovies, getLeadAndSecondaryMovies, matchesLanguageFilter } from '../data/movieRepository';
+import { getLeadAndSecondaryMovies, matchesLanguageFilter } from '../data/movieRepository';
 import { MovieGuide, PlatformFilter } from '../types/movie';
 
 const PLATFORM_FILTERS: PlatformFilter[] = [
   'All',
+  'Saved',
   'JioCinema',
   'Disney+ Hotstar',
   'Netflix India',
@@ -23,9 +24,11 @@ const PLATFORM_FILTERS: PlatformFilter[] = [
 
 function matchesPlatformFilter(
   movie: MovieGuide,
-  filter: PlatformFilter
+  filter: PlatformFilter,
+  isInWatchlist: (slug: string) => boolean
 ): boolean {
   if (filter === 'All') return true;
+  if (filter === 'Saved') return isInWatchlist(movie.slug);
   if (filter === 'In Theaters') {
     return (
       movie.status === 'In Theaters' ||
@@ -42,12 +45,21 @@ function matchesPlatformFilter(
 }
 
 export function HomePage() {
-  const { language, searchQuery, setSearchQuery } = useSite();
+  const {
+    movies: allMovies,
+    language,
+    searchQuery,
+    setSearchQuery,
+    watchlistSlugs,
+    isInWatchlist,
+  } = useSite();
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('All');
   const [showAllEndingGuides, setShowAllEndingGuides] = useState(false);
 
-  const allMovies = useMemo(() => getAllMovies(), []);
-  const { leadMovie, secondaryMovies } = useMemo(() => getLeadAndSecondaryMovies(), []);
+  const { leadMovie, secondaryMovies } = useMemo(
+    () => getLeadAndSecondaryMovies(allMovies),
+    [allMovies]
+  );
 
   const isHeroVisible = !searchQuery.trim();
 
@@ -57,7 +69,7 @@ export function HomePage() {
       if (!matchesLanguageFilter(movie, language)) {
         return false;
       }
-      if (!matchesPlatformFilter(movie, platformFilter)) {
+      if (!matchesPlatformFilter(movie, platformFilter, isInWatchlist)) {
         return false;
       }
       if (!q) return true;
@@ -69,7 +81,7 @@ export function HomePage() {
         movie.starring.some((s) => s.toLowerCase().includes(q))
       );
     });
-  }, [allMovies, language, platformFilter, searchQuery]);
+  }, [allMovies, isInWatchlist, language, platformFilter, searchQuery]);
 
   const matchingEndingMovies = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -136,17 +148,29 @@ export function HomePage() {
         description="Indian OTT release dates across JioCinema, Disney+ Hotstar, Netflix India, Prime Video, SonyLIV, ZEE5, and cinemas in Hindi, Bhojpuri, Tamil, Telugu & Malayalam."
         canonicalPath="/"
         ogType="website"
-        ogImageUrl={leadMovie.ogImageUrl}
+        ogImageUrl={leadMovie?.ogImageUrl}
+        preloadImageUrl={leadMovie?.ogImageUrl}
         jsonLd={homeJsonLd}
       />
 
       {/* Top Editorial Zone (#F8FAFC): MagazineHero OR Search Results H1 */}
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         {isHeroVisible ? (
-          <MagazineHero
-            leadMovie={leadMovie}
-            secondaryMovies={secondaryMovies}
-          />
+          leadMovie ? (
+            <MagazineHero
+              leadMovie={leadMovie}
+              secondaryMovies={secondaryMovies}
+            />
+          ) : (
+            <section className="py-10 text-center">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+                ARNZO Cinema — India OTT &amp; Theatrical Guides
+              </h1>
+              <p className="mt-2 text-sm text-slate-600">
+                No movie guides are published yet. Publish your first guide from the Admin Console.
+              </p>
+            </section>
+          )
         ) : (
           <section aria-label="Search header" className="pt-8 pb-6">
             <button
@@ -234,12 +258,18 @@ export function HomePage() {
                   >
                     {platformIconId ? (
                       <PlatformIcon platformId={platformIconId} className="w-3.5 h-3.5 shrink-0" />
+                    ) : filter === 'Saved' ? (
+                      <Bookmark className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     ) : filter === 'Coming Soon' ? (
                       <CalendarClock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     ) : (
                       <Film className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     )}
-                    <span>{filter}</span>
+                    <span>
+                      {filter === 'Saved' && watchlistSlugs.length > 0
+                        ? `Saved (${watchlistSlugs.length})`
+                        : filter}
+                    </span>
                   </button>
                 );
               })}

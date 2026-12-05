@@ -6,8 +6,6 @@ export interface CompressedImageResult {
   quality: number;
 }
 
-const TARGET_WIDTH = 1200;
-const TARGET_HEIGHT = 675;
 const TARGET_MAX_BYTES = 150 * 1024; // 150 KB target
 const HARD_MAX_BYTES = 200 * 1024; // Strict < 200 KB cap for Firestore document safety
 
@@ -34,12 +32,10 @@ function loadImageFromFile(file: File): Promise<HTMLImageElement> {
   });
 }
 
-/**
- * Resizes and center-crops any JPG/PNG/WebP image to 1200x675 (16:9 Google Discover standard)
- * and compresses it to WebP targeting 50-150 KB (strictly < 200 KB).
- */
-export async function compressGuideImageTo1200x675(
-  file: File
+export async function compressImageToWebp(
+  file: File,
+  targetWidth: number,
+  targetHeight: number
 ): Promise<CompressedImageResult> {
   if (!file.type.startsWith('image/')) {
     throw new Error('Please upload a JPG, PNG, or WebP image.');
@@ -47,16 +43,15 @@ export async function compressGuideImageTo1200x675(
 
   const img = await loadImageFromFile(file);
   const canvas = document.createElement('canvas');
-  canvas.width = TARGET_WIDTH;
-  canvas.height = TARGET_HEIGHT;
+  canvas.width = targetWidth;
+  canvas.height = targetHeight;
 
   const ctx = canvas.getContext('2d');
   if (!ctx) {
     throw new Error('Canvas 2D context is unavailable in this browser.');
   }
 
-  // Center-crop to 16:9 aspect ratio
-  const targetRatio = TARGET_WIDTH / TARGET_HEIGHT;
+  const targetRatio = targetWidth / targetHeight;
   const sourceRatio = img.naturalWidth / img.naturalHeight;
 
   let sx = 0;
@@ -74,7 +69,7 @@ export async function compressGuideImageTo1200x675(
 
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, TARGET_WIDTH, TARGET_HEIGHT);
+  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetWidth, targetHeight);
 
   const qualities = [0.85, 0.78, 0.72, 0.65, 0.58, 0.5, 0.42];
   let bestDataUrl = '';
@@ -103,9 +98,17 @@ export async function compressGuideImageTo1200x675(
 
   return {
     dataUrl: bestDataUrl,
-    width: TARGET_WIDTH,
-    height: TARGET_HEIGHT,
+    width: targetWidth,
+    height: targetHeight,
     bytes: bestBytes,
     quality: bestQuality,
   };
+}
+
+export function compressGuideImageTo1200x675(file: File): Promise<CompressedImageResult> {
+  return compressImageToWebp(file, 1200, 675);
+}
+
+export function compressPosterImageTo600x900(file: File): Promise<CompressedImageResult> {
+  return compressImageToWebp(file, 600, 900);
 }

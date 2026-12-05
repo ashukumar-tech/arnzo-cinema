@@ -50,7 +50,11 @@ export function AdminPage() {
       />
       <AdminGuard>
         {({ user, onSignOut }) => (
-          <AdminDashboardShell userEmail={user.email ?? ''} onSignOut={onSignOut} />
+          <AdminDashboardShell
+            userEmail={user.email ?? ''}
+            userUid={user.uid}
+            onSignOut={onSignOut}
+          />
         )}
       </AdminGuard>
     </>
@@ -59,12 +63,16 @@ export function AdminPage() {
 
 function AdminDashboardShell({
   userEmail,
+  userUid,
   onSignOut,
 }: {
   userEmail: string;
+  userUid: string;
   onSignOut: () => Promise<void>;
 }) {
   const [movies, setMovies] = useState<MovieGuide[]>([]);
+  const [docIdBySlug, setDocIdBySlug] = useState<Record<string, string>>({});
+  const [adminStatusWarning, setAdminStatusWarning] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -88,17 +96,37 @@ function AdminDashboardShell({
     if (!db) return;
     setLoading(true);
     setError(null);
+    setAdminStatusWarning(null);
     try {
       const snap = await getDocs(collection(db, CINEMA_COLLECTION));
       const list: MovieGuide[] = [];
+      const nextDocIds: Record<string, string> = {};
       snap.forEach((d) => {
         const data = d.data() as MovieGuide;
         if (data && data.slug && data.title) {
           list.push(data);
+          nextDocIds[data.slug] = d.id;
         }
       });
       list.sort((a, b) => Date.parse(b.updatedAtIso || '') - Date.parse(a.updatedAtIso || ''));
       setMovies(list);
+      setDocIdBySlug(nextDocIds);
+
+      // Verify Firestore settings/admin doc matches current signed-in admin UID
+      try {
+        const adminSnap = await getDoc(doc(db, 'settings', 'admin'));
+        if (!adminSnap.exists()) {
+          setAdminStatusWarning(
+            `Firestore admin doc missing: create settings/admin with adminUid = "${userUid}" in Firebase Console before deleting/saving.`
+          );
+        } else if (adminSnap.data()?.adminUid !== userUid) {
+          setAdminStatusWarning(
+            `Firestore settings/admin adminUid mismatch for current UID "${userUid}".`
+          );
+        }
+      } catch {
+        // Ignore read error if settings/admin is restricted
+      }
 
       // Load optional deploy hook override from Firestore settings/cinema_deploy
       const settingsSnap = await getDoc(doc(db, 'settings', CINEMA_SETTINGS_DOC));
@@ -113,7 +141,7 @@ function AdminDashboardShell({
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [userUid]);
 
   useEffect(() => {
     void loadMovies();
@@ -132,6 +160,20 @@ function AdminDashboardShell({
     });
   }, [movies, search, statusFilter]);
 
+  const triggerBackgroundDeploy = () => {
+    const hook = deployHookUrl.trim();
+    if (!hook) return;
+    setDeployStatus('rebuilding');
+    void fetch(hook, { method: 'POST' })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setDeployStatus('success');
+      })
+      .catch(() => {
+        setDeployStatus('error');
+      });
+  };
+
   const handleSaveMovie = async (movie: MovieGuide) => {
     const db = getFirestoreDb();
     if (!db) throw new Error('Firestore is not initialized.');
@@ -142,6 +184,7 @@ function AdminDashboardShell({
       await loadMovies();
       setActiveTab('list');
       setEditingMovie(null);
+      triggerBackgroundDeploy();
       setNotice(`Saved "${movie.title}" (${movie.slug}) to Firestore.`);
     } finally {
       setSaving(false);
@@ -156,8 +199,15 @@ function AdminDashboardShell({
     }
     setError(null);
     try {
-      await deleteDoc(doc(db, CINEMA_COLLECTION, movie.slug));
+      const targetDocId = docIdBySlug[movie.slug] || movie.slug;
+      await deleteDoc(doc(db, CINEMA_COLLECTION, targetDocId));
       setMovies((prev) => prev.filter((m) => m.slug !== movie.slug));
+      setDocIdBySlug((prev) => {
+        const next = { ...prev };
+        delete next[movie.slug];
+        return next;
+      });
+      triggerBackgroundDeploy();
       setNotice(`Deleted "${movie.title}" from Firestore.`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Delete failed.');
@@ -355,6 +405,11 @@ function AdminDashboardShell({
       </header>
 
       <main className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+        {adminStatusWarning && (
+          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">
+            {adminStatusWarning}
+          </div>
+        )}
         {/* Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">

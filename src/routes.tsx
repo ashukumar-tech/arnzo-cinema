@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import type { RouteRecord } from 'vite-react-ssg';
 import { ArrowLeft } from 'lucide-react';
@@ -8,7 +9,21 @@ import { CategoryPage } from './pages/CategoryPage';
 import { EditorialPage } from './pages/EditorialPage';
 import { HomePage } from './pages/HomePage';
 import { MovieGuidePage } from './pages/MovieGuidePage';
-import { AdminPage } from './pages/AdminPage';
+
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage').then((mod) => ({ default: mod.AdminPage }))
+);
+
+function AdminLoadingFallback() {
+  return (
+    <div className="min-h-screen bg-[#F8FAFC] p-6 sm:p-10">
+      <div className="mx-auto max-w-[1320px] space-y-4">
+        <div className="h-12 w-64 rounded-xl bg-slate-200 animate-pulse" />
+        <div className="h-64 w-full rounded-xl bg-slate-200 animate-pulse" />
+      </div>
+    </div>
+  );
+}
 
 function NotFoundPage() {
   return (
@@ -37,7 +52,11 @@ function NotFoundPage() {
 export const routes: RouteRecord[] = [
   {
     path: '/admin',
-    element: <AdminPage />,
+    element: (
+      <Suspense fallback={<AdminLoadingFallback />}>
+        <AdminPage />
+      </Suspense>
+    ),
   },
   {
     path: '/',

@@ -1,5 +1,4 @@
 import { EDITORIAL_PAGES } from './editorialPages';
-import { MOCK_MOVIES } from './mockMovies';
 import generatedMoviesData from './movies.generated.json';
 import {
   EditorialCategory,
@@ -9,10 +8,9 @@ import {
   MovieGuide,
 } from '../types/movie';
 
-const ACTIVE_MOVIES: MovieGuide[] =
-  Array.isArray(generatedMoviesData) && generatedMoviesData.length > 0
-    ? (generatedMoviesData as MovieGuide[])
-    : MOCK_MOVIES;
+const ACTIVE_MOVIES: MovieGuide[] = Array.isArray(generatedMoviesData)
+  ? (generatedMoviesData as MovieGuide[])
+  : [];
 
 export function getAllMovies(): MovieGuide[] {
   return ACTIVE_MOVIES;
@@ -30,27 +28,32 @@ export function matchesLanguageFilter(movie: MovieGuide, language: LanguageFilte
   );
 }
 
-export function getLeadAndSecondaryMovies(): {
-  leadMovie: MovieGuide;
+export function getLeadAndSecondaryMovies(
+  movies: MovieGuide[] = ACTIVE_MOVIES
+): {
+  leadMovie: MovieGuide | undefined;
   secondaryMovies: MovieGuide[];
 } {
-  const leadMovie = ACTIVE_MOVIES.find((m) => m.heroSlot === 'lead') ?? ACTIVE_MOVIES[0];
-  const secondaryMovies = ACTIVE_MOVIES.filter(
+  const leadMovie = movies.find((m) => m.heroSlot === 'lead') ?? movies[0];
+  const secondaryMovies = movies.filter(
     (m) => m.heroSlot === 'secondary-1' || m.heroSlot === 'secondary-2'
   );
   return { leadMovie, secondaryMovies };
 }
 
-export function getMoviesByCategory(category: EditorialCategory): MovieGuide[] {
+export function getMoviesByCategory(
+  category: EditorialCategory,
+  movies: MovieGuide[] = ACTIVE_MOVIES
+): MovieGuide[] {
   switch (category) {
     case 'ott-releases':
-      return ACTIVE_MOVIES.filter((movie) => movie.status === 'Streaming Now');
+      return movies.filter((movie) => movie.status === 'Streaming Now');
     case 'box-office':
-      return ACTIVE_MOVIES.filter((movie) => movie.status === 'In Theaters');
+      return movies.filter((movie) => movie.status === 'In Theaters');
     case 'coming-soon':
-      return ACTIVE_MOVIES.filter((movie) => movie.status === 'Coming Soon');
+      return movies.filter((movie) => movie.status === 'Coming Soon');
     case 'ending-explained':
-      return ACTIVE_MOVIES;
+      return movies;
   }
 }
 
@@ -71,10 +74,13 @@ function hasUpcomingOttWindow(movie: MovieGuide): boolean {
 
 export function getCriticsChoiceByCategory(
   category: EditorialCategory,
-  language: LanguageFilter = 'All'
+  language: LanguageFilter = 'All',
+  movies: MovieGuide[] = ACTIVE_MOVIES
 ): MovieGuide[] {
-  const basePool = getMoviesByCategory(category).filter((m) => matchesLanguageFilter(m, language));
-  const pool = basePool.length > 0 ? basePool : getMoviesByCategory(category);
+  const basePool = getMoviesByCategory(category, movies).filter((m) =>
+    matchesLanguageFilter(m, language)
+  );
+  const pool = basePool.length > 0 ? basePool : getMoviesByCategory(category, movies);
 
   const primaryPool = [...pool].sort((a, b) => {
     if (category === 'ending-explained') {
@@ -92,7 +98,7 @@ export function getCriticsChoiceByCategory(
   }
 
   const selectedIds = new Set(primaryPool.map((movie) => movie.id));
-  const fallbackCandidates = ACTIVE_MOVIES.filter((movie) => !selectedIds.has(movie.id)).sort(
+  const fallbackCandidates = movies.filter((movie) => !selectedIds.has(movie.id)).sort(
     (a, b) => {
       if (category === 'box-office') {
         const boxOfficeDiff = Number(hasRupeeBoxOffice(b)) - Number(hasRupeeBoxOffice(a));
@@ -110,21 +116,29 @@ export function getCriticsChoiceByCategory(
   return [...primaryPool, ...fallbackCandidates].slice(0, 3);
 }
 
-export function getRelatedMovies(movie: MovieGuide): {
+export function getRelatedMovies(
+  movie: MovieGuide,
+  movies: MovieGuide[] = ACTIVE_MOVIES
+): {
   sameService: { heading: string; items: MovieGuide[] };
   sameGenre: { heading: string; items: MovieGuide[] };
 } {
   const primaryPlatformId = movie.availability.primaryPlatformId;
-  const sameServicePool = ACTIVE_MOVIES.filter(
-    (candidate) =>
-      candidate.id !== movie.id &&
-      (candidate.availability.primaryPlatformId === primaryPlatformId ||
-        candidate.availability.platforms.some((p) => p.id === primaryPlatformId))
-  ).sort((a, b) => b.score - a.score);
+  const sameServicePool = movies
+    .filter(
+      (candidate) =>
+        candidate.id !== movie.id &&
+        (candidate.availability.primaryPlatformId === primaryPlatformId ||
+          candidate.availability.platforms.some((p) => p.id === primaryPlatformId))
+    )
+    .sort((a, b) => b.score - a.score);
 
-  const fallbackPool = ACTIVE_MOVIES.filter(
-    (candidate) => candidate.id !== movie.id && !sameServicePool.some((s) => s.id === candidate.id)
-  ).sort((a, b) => b.score - a.score);
+  const fallbackPool = movies
+    .filter(
+      (candidate) =>
+        candidate.id !== movie.id && !sameServicePool.some((s) => s.id === candidate.id)
+    )
+    .sort((a, b) => b.score - a.score);
 
   const finalServiceItems = [...sameServicePool, ...fallbackPool].slice(0, 3);
   const serviceHeading =
@@ -135,7 +149,8 @@ export function getRelatedMovies(movie: MovieGuide): {
   const excludedIds = new Set<string>([movie.id, ...finalServiceItems.map((i) => i.id)]);
   const sourceGenres = new Set(movie.genres);
 
-  const genreItems = ACTIVE_MOVIES.filter((candidate) => !excludedIds.has(candidate.id))
+  const genreItems = movies
+    .filter((candidate) => !excludedIds.has(candidate.id))
     .map((candidate) => ({
       candidate,
       overlap: candidate.genres.filter((g) => sourceGenres.has(g)).length,
@@ -182,12 +197,14 @@ export interface CategoryShortcutItem {
   to: `/${EditorialCategory}`;
 }
 
-export function getPopularSearchSuggestions(): {
+export function getPopularSearchSuggestions(
+  movies: MovieGuide[] = ACTIVE_MOVIES
+): {
   trendingSearches: TrendingSearchItem[];
   popularGenres: PopularGenreItem[];
   categoryShortcuts: CategoryShortcutItem[];
 } {
-  const trendingSearches = [...ACTIVE_MOVIES]
+  const trendingSearches = [...movies]
     .sort((a, b) => {
       const aLead = a.heroSlot ? 1 : 0;
       const bLead = b.heroSlot ? 1 : 0;
@@ -202,7 +219,7 @@ export function getPopularSearchSuggestions(): {
     }));
 
   const genreCounts = new Map<string, number>();
-  for (const movie of ACTIVE_MOVIES) {
+  for (const movie of movies) {
     for (const genre of movie.genres) {
       genreCounts.set(genre, (genreCounts.get(genre) ?? 0) + 1);
     }

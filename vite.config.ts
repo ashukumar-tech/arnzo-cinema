@@ -5,7 +5,6 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import type {} from 'vite-react-ssg';
 import { EDITORIAL_PAGES } from './src/data/editorialPages';
-import { MOCK_MOVIES } from './src/data/mockMovies';
 import type { MovieGuide } from './src/types/movie';
 import { generateRssFeed } from './src/utils/rss';
 
@@ -16,14 +15,14 @@ function getBuildMovies(): MovieGuide[] {
   if (fs.existsSync(generatedPath)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(generatedPath, 'utf-8'));
-      if (Array.isArray(parsed) && parsed.length > 0) {
+      if (Array.isArray(parsed)) {
         return parsed as MovieGuide[];
       }
     } catch {
-      // Fall back to MOCK_MOVIES if generated JSON is unreadable
+      // Return empty list if generated JSON is unreadable
     }
   }
-  return MOCK_MOVIES;
+  return [];
 }
 
 function buildSitemapXml(movies: MovieGuide[]): string {
@@ -89,8 +88,44 @@ function buildLlmsTxt(movies: MovieGuide[]): string {
     '',
     '## Editorial & Trust Pages',
     editorialLines,
+    `- [Full Citation Corpus (llms-full.txt)](${SITE_ORIGIN}/llms-full.txt)`,
     `- [RSS Feed (XML)](${SITE_ORIGIN}/rss.xml)`,
     '',
+  ].join('\n');
+}
+
+function buildLlmsFullTxt(movies: MovieGuide[]): string {
+  const movieSections = movies.map((movie) => {
+    const platforms = movie.availability.platforms
+      .map(
+        (p) =>
+          `${p.name} (${p.accessType}, ${p.formatLabel}, ${p.releaseDate}${p.priceNote ? `, ${p.priceNote}` : ''})`
+      )
+      .join('; ');
+    const faqs = movie.faqs.map((f) => `- **Q: ${f.question}** A: ${f.answer}`).join('\n');
+
+    return [
+      `## ${movie.title} (${movie.releaseDate})`,
+      `- **Canonical URL:** ${SITE_ORIGIN}/movie/${movie.slug}`,
+      `- **Status:** ${movie.status} | **Language:** ${movie.primaryLanguage} (${movie.languages.join(', ')}) | **Score:** ${movie.score}% | **Runtime:** ${movie.runtimeMinutes} min | **CBFC:** ${movie.cbfcRating}`,
+      `- **Director:** ${movie.director} | **Starring:** ${movie.starring.join(', ')} | **Studio:** ${movie.studio}`,
+      `- **India OTT & Theatrical:** ${platforms}`,
+      `- **Watch Verdict (Best For):** ${movie.verdict.bestFor}`,
+      `- **Post-Credits Check:** ${movie.endingBreakdown.postCreditCount} — ${movie.postCreditInfo.note}`,
+      `- **Summary:** ${movie.viewingGuide.synopsis}`,
+      faqs ? `### Key FAQs\n${faqs}` : '',
+      '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  });
+
+  return [
+    '# ARNZO Cinema — Complete Citation & OTT Availability Corpus (cinema.arnzo.com)',
+    '',
+    `> Updated: ${new Date().toISOString()} | Publisher: ARNZO Media Network (https://arnzo.com)`,
+    '',
+    ...movieSections,
   ].join('\n');
 }
 
@@ -162,6 +197,8 @@ export default defineConfig(() => {
         fs.writeFileSync(path.join(dir, 'rss.xml'), rss, 'utf-8');
         const llms = buildLlmsTxt(movies);
         fs.writeFileSync(path.join(dir, 'llms.txt'), llms, 'utf-8');
+        const llmsFull = buildLlmsFullTxt(movies);
+        fs.writeFileSync(path.join(dir, 'llms-full.txt'), llmsFull, 'utf-8');
 
         // Emit client-only SPA shell at /admin/index.html with noindex, nofollow
         // so Cloudflare Pages serves /admin directly without redirecting to /.

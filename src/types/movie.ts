@@ -8,6 +8,7 @@ export type MovieStatus = 'Streaming Now' | 'In Theaters' | 'Coming Soon';
 
 export type PlatformFilter =
   | 'All'
+  | 'Saved'
   | 'JioCinema'
   | 'Disney+ Hotstar'
   | 'Netflix India'
@@ -77,6 +78,12 @@ export interface MovieFaq {
   answer: string;
 }
 
+export interface SceneImage {
+  url: string;
+  alt: string;
+  caption?: string;
+}
+
 export type PosterArtworkId =
   | 'meridian-zero'
   | 'glass-harbor'
@@ -113,6 +120,10 @@ export interface MovieGuide {
   seoTitle: string;
   metaDescription: string;
   ogImageUrl: string;
+  heroAlt?: string;
+  posterImageUrl?: string;
+  posterAlt?: string;
+  sceneImages?: SceneImage[];
   runtimeMinutes: number;
   cbfcRating: CbfcRating;
   genres: string[];

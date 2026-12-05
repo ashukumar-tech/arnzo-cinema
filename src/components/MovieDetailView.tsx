@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowUpRight,
+  Bookmark,
   BookOpen,
   Calendar,
   Check,
@@ -25,6 +26,7 @@ import {
 import { useSite } from '../context/SiteContext';
 import { getRelatedMovies } from '../data/movieRepository';
 import { CreditStatus, MovieGuide } from '../types/movie';
+import { MovieReactions } from './MovieReactions';
 import { PlatformIcon } from './PlatformIcon';
 import { PosterArtwork } from './PosterArtwork';
 import { LanguageToggle } from './RegionToggle';
@@ -90,7 +92,8 @@ function CreditStatusBadge({ label, status }: { label: string; status: CreditSta
 }
 
 export function MovieDetailView({ movie }: MovieDetailViewProps) {
-  const { language, setLanguage } = useSite();
+  const { movies: allMovies, language, setLanguage, isInWatchlist, toggleWatchlist } = useSite();
+  const saved = isInWatchlist(movie.slug);
   const articleRef = useRef<HTMLElement | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [showSpoiler, setShowSpoiler] = useState(false);
@@ -154,8 +157,8 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
   const ageRating = `CBFC ${movie.cbfcRating}`;
 
   const { sameService: sameServiceRecommendation, sameGenre: sameGenreRecommendation } = useMemo(
-    () => getRelatedMovies(movie),
-    [movie]
+    () => getRelatedMovies(movie, allMovies),
+    [allMovies, movie]
   );
 
   const guideReadingTime = useReadingTime([
@@ -259,10 +262,10 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
         </div>
       </div>
 
-      {/* Ordered Quick Jump Links */}
+      {/* Sticky Quick Jump Links */}
       <nav
         aria-label="Guide quick links"
-        className="pt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-slate-600"
+        className="sticky top-16 z-20 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 py-2.5 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-slate-600"
       >
         <span className="text-slate-500 uppercase tracking-wider text-[11px] font-bold">
           Jump to:
@@ -324,9 +327,24 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
                 <span className="font-mono-tabular text-slate-800">{ageRating}</span>
               </p>
 
-              <span className="inline-flex items-center gap-1 rounded bg-[#DC2626] px-2.5 py-0.5 font-mono-tabular text-xs font-extrabold text-white">
-                {movie.score}% Critic Score
-              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => void toggleWatchlist(movie.slug)}
+                  aria-pressed={saved}
+                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] ${
+                    saved
+                      ? 'border-[#DC2626] bg-red-50 text-[#DC2626]'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300'
+                  }`}
+                >
+                  <Bookmark className={`w-3.5 h-3.5 ${saved ? 'fill-current' : ''}`} aria-hidden="true" />
+                  <span>{saved ? 'Saved' : 'Save Guide'}</span>
+                </button>
+                <span className="inline-flex items-center gap-1 rounded bg-[#DC2626] px-2.5 py-1 font-mono-tabular text-xs font-extrabold text-white">
+                  {movie.score}% Critic Score
+                </span>
+              </div>
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight [text-wrap:balance]">
@@ -355,7 +373,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
               <span className="text-slate-500">{movie.updatedAt}</span>
             </div>
 
-            <p className="text-base text-slate-600 leading-relaxed">{movie.editorialHook}</p>
+            <p className="arnzo-quick-answer text-base text-slate-600 leading-relaxed">{movie.editorialHook}</p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100 text-xs">
               <div>
@@ -402,7 +420,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
       <section
         id="quick-verdict"
         aria-labelledby="quick-verdict-heading"
-        className="mt-8 scroll-mt-20 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs"
+        className="arnzo-quick-answer mt-8 scroll-mt-24 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
           <h2 id="quick-verdict-heading" className="text-lg sm:text-xl font-extrabold text-slate-900">
@@ -439,6 +457,9 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
           </div>
         </div>
       </section>
+
+      {/* Audience Pulse Reactions */}
+      <MovieReactions slug={movie.slug} />
 
       {/* India OTT & Theatrical "Where to Watch" Matrix (Mobile Cards + Desktop Table) */}
       <section id="where-to-watch" aria-labelledby="comparison-table-heading" className="mt-8 scroll-mt-20">
@@ -600,7 +621,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
       <section
         id="plot-guide"
         aria-labelledby="plot-guide-heading"
-        className="mt-8 scroll-mt-20 rounded-xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-4"
+        className="mt-8 scroll-mt-24 rounded-xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-4"
       >
         <h2 id="plot-guide-heading" className="text-xl font-extrabold tracking-tight text-slate-900">
           Plot &amp; Viewing Guide
@@ -608,6 +629,25 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
         <p className="text-base text-slate-700 leading-relaxed max-w-[68ch]">
           {movie.viewingGuide.synopsis}
         </p>
+
+        {movie.sceneImages?.[0]?.url && (
+          <figure className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+            <img
+              src={movie.sceneImages[0].url}
+              alt={movie.sceneImages[0].alt || `${movie.title} still`}
+              width={1200}
+              height={675}
+              loading="lazy"
+              decoding="async"
+              className="aspect-video w-full object-cover"
+            />
+            {movie.sceneImages[0].caption && (
+              <figcaption className="px-4 py-2 text-xs text-slate-600 border-t border-slate-200/80">
+                {movie.sceneImages[0].caption}
+              </figcaption>
+            )}
+          </figure>
+        )}
 
         <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 space-y-2">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
@@ -665,6 +705,25 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
         </div>
 
         {/* Spoiler Guard Toggle */}
+        {movie.sceneImages?.[1]?.url && (
+          <figure className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+            <img
+              src={movie.sceneImages[1].url}
+              alt={movie.sceneImages[1].alt || `${movie.title} ending breakdown still`}
+              width={1200}
+              height={675}
+              loading="lazy"
+              decoding="async"
+              className="aspect-video w-full object-cover"
+            />
+            {movie.sceneImages[1].caption && (
+              <figcaption className="px-4 py-2 text-xs text-slate-600 border-t border-slate-200/80">
+                {movie.sceneImages[1].caption}
+              </figcaption>
+            )}
+          </figure>
+        )}
+
         <div className="space-y-3 pt-1">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>

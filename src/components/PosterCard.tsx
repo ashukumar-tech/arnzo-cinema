@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Award, CheckCircle2 } from 'lucide-react';
+import { Award, Bookmark, CheckCircle2 } from 'lucide-react';
+import { useSite } from '../context/SiteContext';
 import { MovieGuide, PlatformEntry, PlatformFilter, PlatformId } from '../types/movie';
 import { PlatformIcon } from './PlatformIcon';
 import { PosterArtwork } from './PosterArtwork';
@@ -38,10 +39,13 @@ export function PosterCard({
   movie,
   activePlatformFilter = 'All',
 }: PosterCardProps) {
+  const { isInWatchlist, toggleWatchlist } = useSite();
+  const saved = isInWatchlist(movie.slug);
   const ott = movie.availability;
 
   const isSpecificPlatformFilter =
     activePlatformFilter !== 'All' &&
+    activePlatformFilter !== 'Saved' &&
     activePlatformFilter !== 'In Theaters' &&
     activePlatformFilter !== 'Coming Soon';
 
@@ -62,12 +66,12 @@ export function PosterCard({
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition-transform duration-150 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:-translate-y-0.5 hover:shadow-md">
-      <Link
-        to={`/movie/${movie.slug}`}
-        className="flex flex-1 flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DC2626]"
-      >
-        {/* Vertical 2:3 Illustrated Movie Poster */}
-        <div className="relative w-full overflow-hidden">
+      {/* Vertical 2:3 Illustrated Movie Poster */}
+      <div className="relative w-full overflow-hidden">
+        <Link
+          to={`/movie/${movie.slug}`}
+          className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DC2626]"
+        >
           <PosterArtwork
             movie={movie}
             variant="poster"
@@ -99,7 +103,28 @@ export function PosterCard({
               <span>{movie.score}%</span>
             </span>
           </div>
-        </div>
+        </Link>
+
+        {/* Watchlist Bookmark Button (sibling to Link for valid accessible HTML) */}
+        <button
+          type="button"
+          onClick={() => void toggleWatchlist(movie.slug)}
+          aria-pressed={saved}
+          aria-label={saved ? `Remove ${movie.title} from watchlist` : `Save ${movie.title} to watchlist`}
+          className={`absolute bottom-2.5 right-2.5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] ${
+            saved
+              ? 'border-[#DC2626] bg-[#DC2626] text-white shadow-md'
+              : 'border-white/40 bg-slate-950/70 text-white hover:bg-slate-950/90'
+          }`}
+        >
+          <Bookmark className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} aria-hidden="true" />
+        </button>
+      </div>
+
+      <Link
+        to={`/movie/${movie.slug}`}
+        className="flex flex-1 flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DC2626]"
+      >
 
         {/* Bottom Metadata: Title, Genre & Territory Rating */}
         <div className="flex flex-1 flex-col justify-between p-3">

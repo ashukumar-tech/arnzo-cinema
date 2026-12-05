@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { AuthPromptModal } from './components/AuthPromptModal';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { SiteProvider } from './context/SiteContext';
@@ -37,6 +38,7 @@ function LayoutShell() {
         <Outlet />
       </main>
       <Footer />
+      <AuthPromptModal />
     </div>
   );
 }

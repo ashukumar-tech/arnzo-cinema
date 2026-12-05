@@ -1,22 +1,93 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isSignedIn() {
-      return request.auth != null;
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/settings/admin) &&
+        get(/databases/$(database)/documents/settings/admin).data.adminUid == request.auth.uid;
     }
 
-    match /movies/{movieId} {
-      allow read: if true;
-      allow write: if isSignedIn();
+    function isValidReaction(r) {
+      return r in ['mustWatch', 'worthIt', 'skip', 'mindBlown'];
+    }
+
+    function statVal(data, key) {
+      return (key in data && data[key] is int) ? data[key] : 0;
+    }
+
+    function expectedDelta(key, oldR, newR) {
+      return (newR == key ? 1 : 0) - (oldR == key ? 1 : 0);
+    }
+
+    function isValidCinemaStatsTransition(slug, isCreate) {
+      let votePath = /databases/$(database)/documents/cinema_votes/$(slug + '_' + request.auth.uid);
+      let hadVote = exists(votePath);
+      let hasVoteAfter = existsAfter(votePath);
+      let oldR = hadVote ? get(votePath).data.reaction : '';
+      let newR = hasVoteAfter ? getAfter(votePath).data.reaction : '';
+      let nextData = request.resource.data;
+      let prevData = isCreate ? {} : resource.data;
+
+      return request.auth != null &&
+        nextData.keys().hasOnly(['mustWatch', 'worthIt', 'skip', 'mindBlown']) &&
+        statVal(nextData, 'mustWatch') >= 0 &&
+        statVal(nextData, 'worthIt') >= 0 &&
+        statVal(nextData, 'skip') >= 0 &&
+        statVal(nextData, 'mindBlown') >= 0 &&
+        (statVal(nextData, 'mustWatch') - statVal(prevData, 'mustWatch')) == expectedDelta('mustWatch', oldR, newR) &&
+        (statVal(nextData, 'worthIt') - statVal(prevData, 'worthIt')) == expectedDelta('worthIt', oldR, newR) &&
+        (statVal(nextData, 'skip') - statVal(prevData, 'skip')) == expectedDelta('skip', oldR, newR) &&
+        (statVal(nextData, 'mindBlown') - statVal(prevData, 'mindBlown')) == expectedDelta('mindBlown', oldR, newR);
     }
 
     match /cinema_movies/{movieId} {
       allow read: if true;
-      allow write: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /settings/admin {
+      allow get: if request.auth != null;
+      allow write: if isAdmin();
     }
 
     match /settings/{settingId} {
-      allow read, write: if isSignedIn();
+      allow read, write: if isAdmin();
+    }
+
+    match /cinema_votes/{voteId} {
+      allow read: if true;
+      allow create: if request.auth != null &&
+        voteId == (request.resource.data.slug + '_' + request.auth.uid) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.updatedAt == request.time &&
+        request.resource.data.keys().hasOnly(['uid', 'slug', 'reaction', 'updatedAt']) &&
+        isValidReaction(request.resource.data.reaction);
+      allow update: if request.auth != null &&
+        voteId == (resource.data.slug + '_' + request.auth.uid) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.slug == resource.data.slug &&
+        request.resource.data.updatedAt == request.time &&
+        request.resource.data.keys().hasOnly(['uid', 'slug', 'reaction', 'updatedAt']) &&
+        isValidReaction(request.resource.data.reaction);
+      allow delete: if request.auth != null &&
+        voteId == (resource.data.slug + '_' + request.auth.uid) &&
+        resource.data.uid == request.auth.uid;
+    }
+
+    match /cinema_stats/{slug} {
+      allow read: if true;
+      allow create: if isValidCinemaStatsTransition(slug, true);
+      allow update: if isValidCinemaStatsTransition(slug, false);
+      allow delete: if isAdmin();
+    }
+
+    match /users/{userId}/cinema_watchlist/{slug} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null &&
+        request.auth.uid == userId &&
+        request.resource.data.slug == slug &&
+        request.resource.data.savedAt == request.time &&
+        request.resource.data.keys().hasOnly(['slug', 'savedAt']);
     }
 
     match /{document=**} {
