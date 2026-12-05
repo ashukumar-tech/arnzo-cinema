@@ -200,7 +200,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
         className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-slate-200/70 pointer-events-none"
       >
         <div
-          className="h-full w-full origin-left bg-[#DC2626] transition-transform duration-75 ease-out motion-reduce:transition-none"
+          className="h-full w-full origin-left bg-[#EA580C] transition-transform duration-75 ease-out motion-reduce:transition-none"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </div>
@@ -218,13 +218,13 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
           >
             <Link
               to="/"
-              className="inline-flex items-center gap-1 font-bold text-[#DC2626] hover:text-[#B91C1C] transition-colors"
+              className="inline-flex items-center gap-1 font-bold text-[#EA580C] hover:text-[#C2410C] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>All Guides</span>
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
-            <Link to="/" className="font-semibold text-slate-600 hover:text-[#DC2626] transition-colors">
+            <Link to="/" className="font-semibold text-slate-600 hover:text-[#EA580C] transition-colors">
               Movies
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
@@ -270,31 +270,31 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
         <span className="text-slate-500 uppercase tracking-wider text-[11px] font-bold">
           Jump to:
         </span>
-        <a href="#quick-verdict" className="hover:text-[#DC2626] transition-colors">
+        <a href="#quick-verdict" className="hover:text-[#EA580C] transition-colors">
           Quick Verdict
         </a>
         <span aria-hidden="true" className="text-slate-300">
           ·
         </span>
-        <a href="#where-to-watch" className="hover:text-[#DC2626] transition-colors">
+        <a href="#where-to-watch" className="hover:text-[#EA580C] transition-colors">
           Where to Watch
         </a>
         <span aria-hidden="true" className="text-slate-300">
           ·
         </span>
-        <a href="#plot-guide" className="hover:text-[#DC2626] transition-colors">
+        <a href="#plot-guide" className="hover:text-[#EA580C] transition-colors">
           Plot Guide
         </a>
         <span aria-hidden="true" className="text-slate-300">
           ·
         </span>
-        <a href="#ending-explained" className="hover:text-[#DC2626] transition-colors">
+        <a href="#ending-explained" className="hover:text-[#EA580C] transition-colors">
           Ending &amp; Post-Credits
         </a>
         <span aria-hidden="true" className="text-slate-300">
           ·
         </span>
-        <a href="#guide-faq" className="hover:text-[#DC2626] transition-colors">
+        <a href="#guide-faq" className="hover:text-[#EA580C] transition-colors">
           FAQ
         </a>
       </nav>
@@ -316,7 +316,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600">
-                <span className="text-[#DC2626]">{movie.status}</span>
+                <span className="text-[#EA580C]">{movie.status}</span>
                 <span aria-hidden="true" className="text-slate-300">
                   ·
                 </span>
@@ -332,16 +332,16 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
                   type="button"
                   onClick={() => void toggleWatchlist(movie.slug)}
                   aria-pressed={saved}
-                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] ${
+                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] ${
                     saved
-                      ? 'border-[#DC2626] bg-red-50 text-[#DC2626]'
+                      ? 'border-[#EA580C] bg-red-50 text-[#EA580C]'
                       : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300'
                   }`}
                 >
                   <Bookmark className={`w-3.5 h-3.5 ${saved ? 'fill-current' : ''}`} aria-hidden="true" />
                   <span>{saved ? 'Saved' : 'Save Guide'}</span>
                 </button>
-                <span className="inline-flex items-center gap-1 rounded bg-[#DC2626] px-2.5 py-1 font-mono-tabular text-xs font-extrabold text-white">
+                <span className="inline-flex items-center gap-1 rounded bg-[#EA580C] px-2.5 py-1 font-mono-tabular text-xs font-extrabold text-white">
                   {movie.score}% Critic Score
                 </span>
               </div>
@@ -378,7 +378,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-100 text-xs">
               <div>
                 <p className="text-slate-500 font-medium flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-[#DC2626]" aria-hidden="true" />
+                  <Calendar className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
                   Release Date
                 </p>
                 <p className="mt-0.5 font-mono-tabular font-semibold text-slate-900">
@@ -387,7 +387,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
               </div>
               <div>
                 <p className="text-slate-500 font-medium flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-[#DC2626]" aria-hidden="true" />
+                  <Clock className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
                   Runtime
                 </p>
                 <p className="mt-0.5 font-mono-tabular font-semibold text-slate-900">
@@ -396,7 +396,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
               </div>
               <div className="col-span-2 sm:col-span-1">
                 <p className="text-slate-500 font-medium flex items-center gap-1">
-                  <Film className="w-3.5 h-3.5 text-[#DC2626]" aria-hidden="true" />
+                  <Film className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
                   Format Specs
                 </p>
                 <p className="mt-0.5 font-semibold text-slate-900 truncate">
@@ -426,7 +426,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
           <h2 id="quick-verdict-heading" className="text-lg sm:text-xl font-extrabold text-slate-900">
             Should You Watch {movie.title}?
           </h2>
-          <span className="font-mono-tabular text-xs font-bold text-[#DC2626]">
+          <span className="font-mono-tabular text-xs font-bold text-[#EA580C]">
             {movie.score}% Editorial Score
           </span>
         </div>
@@ -468,7 +468,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
             id="comparison-table-heading"
             className="text-xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2"
           >
-            <Tv className="w-5 h-5 text-[#DC2626]" aria-hidden="true" />
+            <Tv className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
             <span>Where to Watch in India</span>
           </h2>
           <span className="text-xs font-medium text-slate-600">
@@ -497,7 +497,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
                   <span
                     className={`inline-flex items-center rounded border px-2 py-0.5 font-mono-tabular text-xs font-bold ${
                       isActive
-                        ? 'border-red-200 bg-red-50 text-[#DC2626]'
+                        ? 'border-red-200 bg-red-50 text-[#EA580C]'
                         : 'border-slate-200 bg-slate-100 text-slate-600'
                     }`}
                   >
@@ -583,7 +583,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
                       <span
                         className={`inline-flex items-center rounded border px-2 py-0.5 font-mono-tabular text-xs font-bold ${
                           isActive
-                            ? 'border-red-200 bg-red-50 text-[#DC2626]'
+                            ? 'border-red-200 bg-red-50 text-[#EA580C]'
                             : 'border-slate-200 bg-slate-100 text-slate-600'
                         }`}
                       >
@@ -672,7 +672,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
             id="ending-guide-heading"
             className="text-xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2"
           >
-            <Clapperboard className="w-5 h-5 text-[#DC2626]" aria-hidden="true" />
+            <Clapperboard className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
             <span>Ending &amp; Post-Credit Breakdown</span>
           </h2>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -686,7 +686,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
                 {spoilerReadingTime.wordCount} words
               </span>
             </span>
-            <span className="rounded bg-red-50 border border-red-200 px-2.5 py-1 font-mono-tabular text-xs font-bold text-[#DC2626]">
+            <span className="rounded bg-red-50 border border-red-200 px-2.5 py-1 font-mono-tabular text-xs font-bold text-[#EA580C]">
               {movie.endingBreakdown.postCreditCount}
             </span>
           </div>
@@ -741,12 +741,12 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
             >
               {showSpoiler ? (
                 <>
-                  <EyeOff className="w-3.5 h-3.5 text-[#DC2626]" aria-hidden="true" />
+                  <EyeOff className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
                   <span>Hide Spoilers</span>
                 </>
               ) : (
                 <>
-                  <Eye className="w-3.5 h-3.5 text-[#DC2626]" aria-hidden="true" />
+                  <Eye className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
                   <span>Reveal Full Ending &amp; Post-Credit Breakdown</span>
                 </>
               )}
@@ -780,12 +780,12 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm sm:text-base font-bold text-slate-900 hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DC2626]"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm sm:text-base font-bold text-slate-900 hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#EA580C]"
                 >
                   <span>{faq.question}</span>
                   <ChevronDown
                     className={`w-4 h-4 shrink-0 text-slate-500 transition-transform duration-150 ${
-                      isOpen ? 'rotate-180 text-[#DC2626]' : ''
+                      isOpen ? 'rotate-180 text-[#EA580C]' : ''
                     }`}
                     aria-hidden="true"
                   />
@@ -824,7 +824,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
                 <Link
                   key={item.id}
                   to={`/movie/${item.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-xs hover:border-slate-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]"
+                  className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-xs hover:border-slate-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
                 >
                   <div className="w-full overflow-hidden">
                     <PosterArtwork
@@ -836,7 +836,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-3.5">
                     <div>
-                      <p className="inline-flex items-center gap-1.5 font-mono-tabular text-[11px] font-bold text-[#DC2626]">
+                      <p className="inline-flex items-center gap-1.5 font-mono-tabular text-[11px] font-bold text-[#EA580C]">
                         <PlatformIcon
                           platformId={itemOtt.primaryPlatformId}
                           className="w-3 h-3 shrink-0"
@@ -845,7 +845,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
                           {itemOtt.primaryLabel} · {itemOtt.actionSummary}
                         </span>
                       </p>
-                      <p className="mt-1 text-sm font-bold text-slate-900 group-hover:text-[#DC2626] transition-colors line-clamp-1">
+                      <p className="mt-1 text-sm font-bold text-slate-900 group-hover:text-[#EA580C] transition-colors line-clamp-1">
                         {item.title}
                       </p>
                     </div>
@@ -873,7 +873,7 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
                 <Link
                   key={item.id}
                   to={`/movie/${item.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-xs hover:border-slate-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]"
+                  className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-xs hover:border-slate-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
                 >
                   <div className="w-full overflow-hidden">
                     <PosterArtwork
@@ -888,11 +888,11 @@ export function MovieDetailView({ movie }: MovieDetailViewProps) {
                       <p className="font-mono-tabular text-[11px] font-semibold text-slate-600">
                         {item.score}% · {itemRating} · {item.genres.join(' / ')}
                       </p>
-                      <p className="mt-1 text-sm font-bold text-slate-900 group-hover:text-[#DC2626] transition-colors line-clamp-1">
+                      <p className="mt-1 text-sm font-bold text-slate-900 group-hover:text-[#EA580C] transition-colors line-clamp-1">
                         {item.title}
                       </p>
                     </div>
-                    <span className="mt-2 inline-flex items-center justify-between text-xs font-semibold text-[#DC2626]">
+                    <span className="mt-2 inline-flex items-center justify-between text-xs font-semibold text-[#EA580C]">
                       <span>{itemOtt.badgeText}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>

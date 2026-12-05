@@ -19,7 +19,7 @@ export function EndingGuideCard({ movie }: EndingGuideCardProps) {
     <article className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition-colors hover:border-slate-300">
       <Link
         to={`/movie/${movie.slug}`}
-        className="flex h-full w-full flex-col sm:flex-row sm:items-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DC2626]"
+        className="flex h-full w-full flex-col sm:flex-row sm:items-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#EA580C]"
       >
         {/* Strict 16:9 Left Thumbnail */}
         <div className="w-full sm:w-52 md:w-56 sm:ml-4 sm:my-4 sm:rounded-lg shrink-0 overflow-hidden bg-slate-900">
@@ -35,7 +35,7 @@ export function EndingGuideCard({ movie }: EndingGuideCardProps) {
         <div className="flex flex-1 flex-col justify-between p-4 sm:p-5 h-full">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider">
-              <span className="text-[#DC2626]">Ending Explained</span>
+              <span className="text-[#EA580C]">Ending Explained</span>
               <span
                 className={`inline-flex items-center gap-1 font-mono-tabular ${
                   hasBonusScene
@@ -56,7 +56,7 @@ export function EndingGuideCard({ movie }: EndingGuideCardProps) {
               </span>
             </div>
 
-            <h3 className="mt-1.5 text-base sm:text-lg font-bold text-slate-900 leading-snug group-hover:text-[#DC2626] transition-colors line-clamp-2">
+            <h3 className="mt-1.5 text-base sm:text-lg font-bold text-slate-900 leading-snug group-hover:text-[#EA580C] transition-colors line-clamp-2">
               {movie.title} Ending Explained &amp; Post-Credit Scene Guide
             </h3>
 

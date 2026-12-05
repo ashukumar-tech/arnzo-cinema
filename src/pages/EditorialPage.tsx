@@ -56,7 +56,7 @@ export function EditorialPage({ pageId }: EditorialPageProps) {
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-600">
           <Link
             to="/"
-            className="inline-flex items-center gap-1 font-bold text-[#DC2626] hover:text-[#B91C1C] transition-colors"
+            className="inline-flex items-center gap-1 font-bold text-[#EA580C] hover:text-[#C2410C] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Home</span>
@@ -66,7 +66,7 @@ export function EditorialPage({ pageId }: EditorialPageProps) {
         </nav>
 
         <header className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-3">
-          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#DC2626]">
+          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#EA580C]">
             <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{page.subtitle}</span>
           </p>
@@ -110,7 +110,7 @@ export function EditorialPage({ pageId }: EditorialPageProps) {
               className={`px-2.5 py-1 rounded-md transition-colors ${
                 sibling.slug === page.slug
                   ? 'bg-slate-900 text-white'
-                  : 'text-slate-700 hover:text-[#DC2626] bg-slate-50 border border-slate-200'
+                  : 'text-slate-700 hover:text-[#EA580C] bg-slate-50 border border-slate-200'
               }`}
             >
               {sibling.title}
