@@ -1,16 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
-  ArrowRight,
   Bookmark,
   CalendarClock,
   ChevronDown,
   ChevronUp,
   Film,
-  ShieldCheck,
 } from 'lucide-react';
-import { OTT_DIRECTORY_ITEMS, OttBrandMark } from '../components/BrandLogos';
 import { EndingGuideCard } from '../components/EndingGuideCard';
 import { MagazineHero } from '../components/MagazineHero';
 import { getPlatformIdForFilter, PlatformIcon } from '../components/PlatformIcon';
@@ -64,6 +60,8 @@ export function HomePage() {
     setSearchQuery,
     watchlistSlugs,
     isInWatchlist,
+    currentUser,
+    openAuthPrompt,
   } = useSite();
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('All');
   const [showAllEndingGuides, setShowAllEndingGuides] = useState(false);
@@ -191,109 +189,23 @@ export function HomePage() {
         </div>
       </div>
 
-      {/* Top Editorial Zone: MagazineHero OR Search Results H1 */}
+      {/* Top Editorial Zone (#F8FAFC): MagazineHero OR Search Results H1 */}
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        {isHeroVisible ? (
-          leadMovie ? (
-            <MagazineHero
-              leadMovie={leadMovie}
-              secondaryMovies={secondaryMovies}
-            />
-          ) : (
-            <section className="py-8 sm:py-10 space-y-6">
-              <div className="rounded-xl border border-slate-200 border-t-4 border-t-[#3730A3] bg-white p-6 sm:p-9 shadow-xs">
-                <div className="max-w-3xl space-y-4">
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                    <span className="inline-flex items-center gap-1.5 text-[#3730A3]">
-                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>IT Rules 2021 &amp; CBFC Verified</span>
-                    </span>
-                    <span aria-hidden="true" className="text-slate-300">
-                      ·
-                    </span>
-                    <span>Official India OTT Directory</span>
-                  </div>
-
-                  <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] leading-tight [text-wrap:balance]">
-                    India&apos;s Official OTT Schedules, CBFC Ratings &amp; Spoiler-Safe Ending Guides
-                  </h1>
-
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-                    Verified release dates across Netflix India, Prime Video, Disney+ Hotstar,
-                    JioCinema, SonyLIV, ZEE5, and Indian theaters—in Hindi, Bhojpuri, Tamil,
-                    Telugu, and Malayalam.
-                  </p>
-
-                  <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
-                    {OTT_DIRECTORY_ITEMS.map((ott) => (
-                      <Link
-                        key={ott.id}
-                        to="/ott-releases"
-                        className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50/70 hover:border-[#3730A3] hover:bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 transition-colors"
-                      >
-                        <OttBrandMark platformId={ott.id} className="w-4 h-4 shrink-0" />
-                        <span>{ott.name}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {[
-                  {
-                    index: '01',
-                    to: '/ott-releases',
-                    title: 'OTT Releases',
-                    desc: 'New Hindi & regional premieres streaming legally in India.',
-                  },
-                  {
-                    index: '02',
-                    to: '/ending-explained',
-                    title: 'Ending Explained',
-                    desc: 'Spoiler-guarded post-credits & climax breakdowns.',
-                  },
-                  {
-                    index: '03',
-                    to: '/box-office',
-                    title: 'Box Office & Theaters',
-                    desc: 'PVR/INOX theatrical windows, IMAX specs & INR updates.',
-                  },
-                  {
-                    index: '04',
-                    to: '/coming-soon',
-                    title: 'Coming Soon',
-                    desc: 'Upcoming pan-India theatrical & OTT calendar.',
-                  },
-                ].map((card) => (
-                  <Link
-                    key={card.to}
-                    to={card.to}
-                    className="group rounded-xl border border-slate-200 bg-white p-5 shadow-xs hover:border-[#3730A3] transition-colors flex flex-col justify-between gap-4"
-                  >
-                    <div className="space-y-1.5">
-                      <span className="font-mono-tabular text-[11px] font-bold tracking-wider text-slate-400">
-                        SECTION {card.index}
-                      </span>
-                      <h2 className="text-base font-extrabold text-[#0F172A] group-hover:text-[#3730A3] transition-colors">
-                        {card.title}
-                      </h2>
-                      <p className="text-xs text-slate-600 leading-relaxed">{card.desc}</p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-[#3730A3]">
-                      <span>Explore Section</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-
-              <p className="text-center text-xs text-slate-500">
-                Fresh Hindi, Bhojpuri, Tamil, Telugu &amp; Malayalam guides are being verified and
-                published. Check back shortly.
-              </p>
-            </section>
-          )
+        {isHeroVisible && leadMovie ? (
+          <MagazineHero
+            leadMovie={leadMovie}
+            secondaryMovies={secondaryMovies}
+          />
+        ) : !leadMovie ? (
+          <section className="py-14 text-center space-y-3">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+              ARNZO Cinema — India OTT &amp; Theatrical Guides
+            </h1>
+            <p className="text-sm text-slate-600 max-w-xl mx-auto">
+              New OTT release schedules, CBFC ratings, and spoiler-safe ending guides across Hindi,
+              Bhojpuri, Tamil, Telugu, and Malayalam are being prepared. Check back shortly.
+            </p>
+          </section>
         ) : (
           <section aria-label="Search header" className="pt-8 pb-6">
             <button
@@ -319,9 +231,7 @@ export function HomePage() {
       </div>
 
       {/* Full-Bleed White Visual Band: Where to Stream This Week Poster Rail */}
-      {allMovies.length > 0 && (
-        <>
-          <section aria-labelledby="poster-rail-heading" className="bg-white border-y border-slate-200 py-10">
+      <section aria-labelledby="poster-rail-heading" className="bg-white border-y border-slate-200 py-10">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 pb-5 border-b border-slate-200">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -377,7 +287,13 @@ export function HomePage() {
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
-                    onClick={() => setPlatformFilter(filter)}
+                    onClick={() => {
+                      if (filter === 'Saved' && !currentUser) {
+                        openAuthPrompt('Sign in with Google to view your saved Watchlist.');
+                        return;
+                      }
+                      setPlatformFilter(filter);
+                    }}
                     className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 min-h-[38px] text-xs font-bold whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3] ${
                       isSelected
                         ? 'bg-[#1E1B4B] text-white'
@@ -486,13 +402,13 @@ export function HomePage() {
         ) : (
           <div className="mt-6 rounded-xl border border-slate-200 bg-white p-8 text-center">
             <p className="text-sm text-slate-600">
-              No ending guides match &ldquo;{searchQuery.trim()}&rdquo;.
+              {searchQuery.trim()
+                ? `No ending guides match “${searchQuery.trim()}”.`
+                : 'Ending explained & post-credit guides are being prepared.'}
             </p>
           </div>
         )}
       </section>
-        </>
-      )}
     </>
   );
 }
