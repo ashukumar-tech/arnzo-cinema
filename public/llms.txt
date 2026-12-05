@@ -1,0 +1,30 @@
+# ARNZO Movies (movies.arnzo.com)
+
+> US & UK Hollywood streaming availability, theatrical release calendars, critic verdicts, and spoiler-guarded ending & post-credit guides published by ARNZO Media Network.
+
+## Main Sections
+- [Home — US & UK Streaming Guide](https://movies.arnzo.com/): Lead editorial stories, platform filter rail, and ending guides.
+- [Streaming Now](https://movies.arnzo.com/streaming): Movies currently streaming on Netflix, Max, Disney+, Prime Video, Hulu, and Apple TV+ in the US & UK.
+- [Ending Explained](https://movies.arnzo.com/ending-explained): Spoiler-guarded ending breakdowns and mid/post-credits scene checks.
+- [Box Office & In Theaters](https://movies.arnzo.com/box-office): Current US & UK theatrical releases, IMAX specs, and projected streaming windows.
+- [Coming Soon](https://movies.arnzo.com/coming-soon): Upcoming theatrical & streaming release calendar.
+
+## Movie Viewing Guides
+- [Meridian Zero](https://movies.arnzo.com/movie/meridian-zero): Max US & UK streaming guide, 4K IMAX ratio specs, and 1 mid-credits scene breakdown.
+- [House of Ravenscar](https://movies.arnzo.com/movie/house-of-ravenscar): Netflix global streaming guide and manuscript mystery explanation.
+- [Sunfall Protocol](https://movies.arnzo.com/movie/sunfall-protocol): US & UK cinema IMAX 70mm guide, Paramount+ window, and post-credits stinger.
+- [Starlight Syndicate](https://movies.arnzo.com/movie/starlight-syndicate): Disney+ US & UK streaming guide, PG verdict, and mid-credits teaser.
+- [Glass Harbor](https://movies.arnzo.com/movie/glass-harbor): Hulu (US) & Disney+ Hulu Hub (UK) streaming availability and ending analysis.
+- [Redline Horizon](https://movies.arnzo.com/movie/redline-horizon): Prime Video US & UK streaming guide and Le Mans finale breakdown.
+- [Velvet Cipher](https://movies.arnzo.com/movie/velvet-cipher): Netflix US & UK espionage streaming guide and Vienna bridge ending explained.
+- [The Riviera Gambit](https://movies.arnzo.com/movie/the-riviera-gambit): US & UK cinema guide, Apple TV+ window, and Lisbon epilogue check.
+- [Beneath the Obsidian Vault](https://movies.arnzo.com/movie/obsidian-vault): Dec 18 cinema release guide and 2027 Disney+/Hulu streaming plan.
+- [The Quiet Signal](https://movies.arnzo.com/movie/the-quiet-signal): Dec 25 US / Dec 26 UK release dates and 2027 Max window.
+
+## Editorial & Trust Pages
+- [About ARNZO Movies](https://movies.arnzo.com/about)
+- [Editorial Standards](https://movies.arnzo.com/editorial-standards)
+- [Privacy Policy](https://movies.arnzo.com/privacy-policy)
+- [DMCA & Copyright Policy](https://movies.arnzo.com/dmca)
+- [Contact](https://movies.arnzo.com/contact)
+- [RSS Feed (XML)](https://movies.arnzo.com/rss.xml)

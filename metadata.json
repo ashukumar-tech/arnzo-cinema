@@ -1,0 +1,8 @@
+{
+  "name": "ARNZO Movies",
+  "description": "Hollywood movie streaming availability, theatrical release schedules, and spoiler-aware viewing guides for US and UK audiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

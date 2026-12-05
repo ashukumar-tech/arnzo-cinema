@@ -1,0 +1,338 @@
+import { useMemo, useState } from 'react';
+import { ArrowLeft, CalendarClock, ChevronDown, ChevronUp, Film } from 'lucide-react';
+import { EndingGuideCard } from '../components/EndingGuideCard';
+import { MagazineHero } from '../components/MagazineHero';
+import { getPlatformIdForFilter, PlatformIcon } from '../components/PlatformIcon';
+import { PosterCard } from '../components/PosterCard';
+import { SeoHead, SITE_ORIGIN } from '../components/SeoHead';
+import { useSite } from '../context/SiteContext';
+import { getAllMovies, getLeadAndSecondaryMovies, matchesLanguageFilter } from '../data/movieRepository';
+import { MovieGuide, PlatformFilter } from '../types/movie';
+
+const PLATFORM_FILTERS: PlatformFilter[] = [
+  'All',
+  'JioCinema',
+  'Disney+ Hotstar',
+  'Netflix India',
+  'Prime Video India',
+  'SonyLIV',
+  'ZEE5',
+  'In Theaters',
+  'Coming Soon',
+];
+
+function matchesPlatformFilter(
+  movie: MovieGuide,
+  filter: PlatformFilter
+): boolean {
+  if (filter === 'All') return true;
+  if (filter === 'In Theaters') {
+    return (
+      movie.status === 'In Theaters' ||
+      movie.availability.platforms.some((p) => p.accessType === 'In Theaters')
+    );
+  }
+  if (filter === 'Coming Soon') {
+    return movie.status === 'Coming Soon';
+  }
+  const target = filter.toLowerCase();
+  return movie.availability.platforms.some((p) =>
+    p.name.toLowerCase().includes(target)
+  );
+}
+
+export function HomePage() {
+  const { language, searchQuery, setSearchQuery } = useSite();
+  const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('All');
+  const [showAllEndingGuides, setShowAllEndingGuides] = useState(false);
+
+  const allMovies = useMemo(() => getAllMovies(), []);
+  const { leadMovie, secondaryMovies } = useMemo(() => getLeadAndSecondaryMovies(), []);
+
+  const isHeroVisible = !searchQuery.trim();
+
+  const filteredPosters = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return allMovies.filter((movie) => {
+      if (!matchesLanguageFilter(movie, language)) {
+        return false;
+      }
+      if (!matchesPlatformFilter(movie, platformFilter)) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        movie.title.toLowerCase().includes(q) ||
+        movie.primaryLanguage.toLowerCase().includes(q) ||
+        movie.genres.some((g) => g.toLowerCase().includes(q)) ||
+        movie.director.toLowerCase().includes(q) ||
+        movie.starring.some((s) => s.toLowerCase().includes(q))
+      );
+    });
+  }, [allMovies, language, platformFilter, searchQuery]);
+
+  const matchingEndingMovies = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return allMovies.filter((movie) => {
+      if (!matchesLanguageFilter(movie, language)) return false;
+      if (!q) return true;
+      return (
+        movie.title.toLowerCase().includes(q) ||
+        movie.primaryLanguage.toLowerCase().includes(q) ||
+        movie.genres.some((g) => g.toLowerCase().includes(q)) ||
+        movie.director.toLowerCase().includes(q) ||
+        movie.starring.some((s) => s.toLowerCase().includes(q))
+      );
+    });
+  }, [allMovies, language, searchQuery]);
+
+  const visibleEndingMovies = useMemo(() => {
+    if (searchQuery.trim() || showAllEndingGuides) {
+      return matchingEndingMovies;
+    }
+    return matchingEndingMovies.slice(0, 4);
+  }, [matchingEndingMovies, searchQuery, showAllEndingGuides]);
+
+  const posterGridColsClass =
+    filteredPosters.length > 0 && filteredPosters.length <= 4
+      ? 'grid-cols-2 lg:grid-cols-4'
+      : 'grid-cols-2 lg:grid-cols-5';
+
+  const homeJsonLd = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          name: 'ARNZO Cinema',
+          url: `${SITE_ORIGIN}/`,
+          description:
+            'India movie & OTT release guide across Hindi, Bhojpuri, Tamil, Telugu, and Malayalam—with CBFC ratings and spoiler-safe ending breakdowns.',
+          publisher: {
+            '@type': 'Organization',
+            name: 'ARNZO Media Network',
+            url: 'https://arnzo.com',
+          },
+        },
+        {
+          '@type': 'ItemList',
+          name: 'Where to Stream This Week — India OTT & Cinema Guides',
+          itemListElement: allMovies.map((movie, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: `${SITE_ORIGIN}/movie/${movie.slug}`,
+            name: movie.title,
+          })),
+        },
+      ],
+    }),
+    [allMovies]
+  );
+
+  return (
+    <>
+      <SeoHead
+        title="ARNZO Cinema — India OTT Release Guide, CBFC Ratings & Ending Explained"
+        description="Indian OTT release dates across JioCinema, Disney+ Hotstar, Netflix India, Prime Video, SonyLIV, ZEE5, and cinemas in Hindi, Bhojpuri, Tamil, Telugu & Malayalam."
+        canonicalPath="/"
+        ogType="website"
+        ogImageUrl={leadMovie.ogImageUrl}
+        jsonLd={homeJsonLd}
+      />
+
+      {/* Top Editorial Zone (#F8FAFC): MagazineHero OR Search Results H1 */}
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        {isHeroVisible ? (
+          <MagazineHero
+            leadMovie={leadMovie}
+            secondaryMovies={secondaryMovies}
+          />
+        ) : (
+          <section aria-label="Search header" className="pt-8 pb-6">
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setPlatformFilter('All');
+              }}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#DC2626] hover:text-[#B91C1C] transition-colors mb-3"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>All Cinema &amp; Lead Stories</span>
+            </button>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 [text-wrap:balance]">
+              Search Results for &ldquo;{searchQuery.trim()}&rdquo;
+            </h1>
+            <p className="mt-1.5 text-sm text-slate-600">
+              Verified Indian OTT platforms, theatrical windows, CBFC ratings, and spoiler-aware
+              breakdowns ({language === 'All' ? 'All Languages' : language}).
+            </p>
+          </section>
+        )}
+      </div>
+
+      {/* Full-Bleed White Visual Band: Where to Stream This Week Poster Rail */}
+      <section aria-labelledby="poster-rail-heading" className="bg-white border-y border-slate-200 py-10">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 pb-5 border-b border-slate-200">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h2
+                  id="poster-rail-heading"
+                  className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900"
+                >
+                  Where to Stream This Week in India
+                </h2>
+                <p className="mt-1 text-xs sm:text-sm text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span>
+                    Showing {filteredPosters.length}{' '}
+                    {filteredPosters.length === 1 ? 'title' : 'titles'} in{' '}
+                    <strong className="font-semibold text-slate-900">
+                      {language === 'All' ? 'All Languages' : language}
+                    </strong>
+                    {platformFilter !== 'All' && (
+                      <>
+                        {' '}
+                        on <strong className="font-semibold text-slate-900">{platformFilter}</strong>
+                      </>
+                    )}
+                  </span>
+                  {platformFilter !== 'All' && (
+                    <button
+                      type="button"
+                      onClick={() => setPlatformFilter('All')}
+                      className="text-xs font-bold text-[#DC2626] hover:text-[#B91C1C] underline underline-offset-2"
+                    >
+                      Reset filter
+                    </button>
+                  )}
+                </p>
+              </div>
+            </div>
+
+            {/* Scrollable Filter Tabs on Mobile */}
+            <div
+              role="tablist"
+              aria-label="Filter movies by streaming platform"
+              className="flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+            >
+              {PLATFORM_FILTERS.map((filter) => {
+                const isSelected = platformFilter === filter;
+                const platformIconId = getPlatformIdForFilter(filter);
+                return (
+                  <button
+                    key={filter}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setPlatformFilter(filter)}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 min-h-[38px] text-xs font-bold whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] ${
+                      isSelected
+                        ? 'bg-slate-900 text-white'
+                        : 'bg-slate-50 text-slate-700 border border-slate-200 hover:border-slate-300 hover:text-slate-900'
+                    }`}
+                  >
+                    {platformIconId ? (
+                      <PlatformIcon platformId={platformIconId} className="w-3.5 h-3.5 shrink-0" />
+                    ) : filter === 'Coming Soon' ? (
+                      <CalendarClock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    ) : (
+                      <Film className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    )}
+                    <span>{filter}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Responsive Poster Grid */}
+          {filteredPosters.length > 0 ? (
+            <div className={`mt-6 grid ${posterGridColsClass} gap-4 sm:gap-5`}>
+              {filteredPosters.map((movie) => (
+                <PosterCard
+                  key={movie.id}
+                  movie={movie}
+                  activePlatformFilter={platformFilter}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-10 text-center">
+              <h3 className="text-lg font-bold text-slate-900">
+                No matching titles found
+              </h3>
+              <p className="mt-1 text-sm text-slate-600">
+                Try switching OTT platform filters, changing language, or clearing your search query.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setPlatformFilter('All');
+                }}
+                className="mt-4 rounded-lg bg-[#DC2626] px-4 py-2 text-xs font-bold text-white hover:bg-[#B91C1C] transition-colors"
+              >
+                Show All Movies
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Latest "Ending Explained & Post-Credit Guides" Feed */}
+      <section
+        aria-labelledby="ending-feed-heading"
+        className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-10 pb-6"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-slate-200">
+          <div>
+            <h2
+              id="ending-feed-heading"
+              className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900"
+            >
+              Latest Ending Explained &amp; Post-Credit Guides
+            </h2>
+            <p className="mt-1 text-xs sm:text-sm text-slate-600">
+              Spoiler-aware credits checks and deep-dive third-act breakdowns from the ARNZO desk.
+            </p>
+          </div>
+
+          {!searchQuery.trim() && matchingEndingMovies.length > 4 && (
+            <button
+              type="button"
+              onClick={() => setShowAllEndingGuides((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 min-h-[38px] text-xs font-bold text-slate-800 hover:border-slate-300 hover:text-[#DC2626] transition-colors self-start sm:self-auto whitespace-nowrap"
+            >
+              {showAllEndingGuides ? (
+                <>
+                  <span>Show Fewer Guides</span>
+                  <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  <span>View All {matchingEndingMovies.length} Guides</span>
+                  <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                </>
+              )}
+            </button>
+          )}
+        </div>
+
+        {visibleEndingMovies.length > 0 ? (
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {visibleEndingMovies.map((movie) => (
+              <EndingGuideCard key={movie.id} movie={movie} />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-6 rounded-xl border border-slate-200 bg-white p-8 text-center">
+            <p className="text-sm text-slate-600">
+              No ending guides match &ldquo;{searchQuery.trim()}&rdquo;.
+            </p>
+          </div>
+        )}
+      </section>
+    </>
+  );
+}

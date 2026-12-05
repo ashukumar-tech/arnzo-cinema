@@ -1,0 +1,125 @@
+import { useMemo } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import { MovieDetailView } from '../components/MovieDetailView';
+import { SeoHead, SITE_ORIGIN } from '../components/SeoHead';
+import { getMovieBySlug } from '../data/movieRepository';
+
+export function MovieGuidePage() {
+  const { slug } = useParams<{ slug: string }>();
+  const movie = useMemo(() => (slug ? getMovieBySlug(slug) : undefined), [slug]);
+
+  const jsonLd = useMemo(() => {
+    if (!movie) return undefined;
+    const movieUrl = `${SITE_ORIGIN}/movie/${movie.slug}`;
+    const fullImage = `${SITE_ORIGIN}${movie.ogImageUrl}`;
+
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Movie',
+          name: movie.title,
+          description: movie.metaDescription,
+          image: fullImage,
+          datePublished: movie.releaseDateIso,
+          duration: `PT${movie.runtimeMinutes}M`,
+          contentRating: `CBFC ${movie.cbfcRating}`,
+          inLanguage: movie.languages,
+          genre: movie.genres,
+          director: {
+            '@type': 'Person',
+            name: movie.director,
+          },
+          actor: movie.starring.map((name) => ({
+            '@type': 'Person',
+            name,
+          })),
+        },
+        {
+          '@type': 'NewsArticle',
+          headline: movie.seoTitle,
+          description: movie.metaDescription,
+          image: [fullImage],
+          datePublished: movie.publishedAtIso,
+          dateModified: movie.updatedAtIso,
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': movieUrl,
+          },
+          author: {
+            '@type': 'Organization',
+            name: movie.byline,
+            url: `${SITE_ORIGIN}/about`,
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: 'ARNZO Cinema',
+            url: SITE_ORIGIN,
+          },
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: movie.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Cinema', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 3, name: movie.title, item: movieUrl },
+          ],
+        },
+      ],
+    };
+  }, [movie]);
+
+  if (!movie) {
+    return (
+      <div className="mx-auto max-w-[760px] px-4 sm:px-6 lg:px-8 py-16 text-center space-y-4">
+        <SeoHead
+          title="Cinema Guide Not Found — ARNZO Cinema"
+          description="Browse verified Indian OTT schedules, CBFC ratings, and ending guides on ARNZO Cinema."
+          canonicalPath="/"
+        />
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Movie Viewing Guide Not Found
+        </h1>
+        <p className="text-sm text-slate-600">
+          The requested viewing guide could not be found. Browse all active Indian OTT and cinema
+          guides from the homepage.
+        </p>
+        <Link
+          to="/"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-4 py-2 text-xs font-bold text-white hover:bg-[#B91C1C] transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Back to ARNZO Cinema</span>
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <SeoHead
+        title={movie.seoTitle}
+        description={movie.metaDescription}
+        canonicalPath={`/movie/${movie.slug}`}
+        ogType="article"
+        ogImageUrl={movie.ogImageUrl}
+        publishedAtIso={movie.publishedAtIso}
+        updatedAtIso={movie.updatedAtIso}
+        jsonLd={jsonLd}
+      />
+      <MovieDetailView movie={movie} />
+    </>
+  );
+}
