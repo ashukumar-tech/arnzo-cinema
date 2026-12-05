@@ -147,12 +147,12 @@ export function CategoryPage({ category }: CategoryPageProps) {
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pt-8 pb-6">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#EA580C] hover:text-[#C2410C] transition-colors mb-3"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3730A3] hover:text-[#312E81] transition-colors mb-3"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>All Cinema &amp; Lead Stories</span>
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B4B] [text-wrap:balance]">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] [text-wrap:balance]">
           {meta.title}
         </h1>
         <p className="mt-1.5 text-sm text-slate-600 max-w-3xl">
@@ -171,7 +171,7 @@ export function CategoryPage({ category }: CategoryPageProps) {
       />
 
       {category === 'ending-explained' ? (
-        <section className="bg-white border-y border-amber-200/70 py-10">
+        <section className="bg-white border-y border-slate-200 py-10">
           <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
             {visibleMovies.length > 0 ? (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -180,8 +180,8 @@ export function CategoryPage({ category }: CategoryPageProps) {
                 ))}
               </div>
             ) : (
-              <div className="rounded-xl border border-amber-200/70 bg-amber-50/40 p-10 text-center space-y-3">
-                <h2 className="text-lg font-extrabold text-[#1E1B4B]">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-10 text-center space-y-3">
+                <h2 className="text-lg font-extrabold text-[#0F172A]">
                   No Ending Guides Available Yet
                 </h2>
                 <p className="text-sm text-slate-600 max-w-md mx-auto">
@@ -190,7 +190,7 @@ export function CategoryPage({ category }: CategoryPageProps) {
                 </p>
                 <Link
                   to="/"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#EA580C] px-4 py-2 text-xs font-bold text-white hover:bg-[#C2410C] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#3730A3] px-4 py-2 text-xs font-bold text-white hover:bg-[#312E81] transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Back to ARNZO Cinema</span>
@@ -200,13 +200,13 @@ export function CategoryPage({ category }: CategoryPageProps) {
           </div>
         </section>
       ) : (
-        <section className="bg-white border-y border-amber-200/70 py-10">
+        <section className="bg-white border-y border-slate-200 py-10">
           <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
             {category === 'ott-releases' && (
               <div
                 role="tablist"
                 aria-label="Filter OTT releases by platform"
-                className="flex items-center gap-2 overflow-x-auto pb-5 border-b border-amber-200/70 sm:flex-wrap sm:overflow-visible"
+                className="flex items-center gap-2 overflow-x-auto pb-5 border-b border-slate-200 sm:flex-wrap sm:overflow-visible"
               >
                 {OTT_FILTERS.map((filter) => {
                   const isSelected = platformFilter === filter;
@@ -218,10 +218,10 @@ export function CategoryPage({ category }: CategoryPageProps) {
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => setPlatformFilter(filter)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 min-h-[38px] text-xs font-bold whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] ${
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 min-h-[38px] text-xs font-bold whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3] ${
                         isSelected
                           ? 'bg-[#1E1B4B] text-white'
-                          : 'bg-amber-50/60 text-slate-700 border border-amber-200/70 hover:border-[#EA580C] hover:text-[#EA580C]'
+                          : 'bg-slate-50 text-slate-700 border border-slate-200 hover:border-[#3730A3] hover:text-[#3730A3]'
                       }`}
                     >
                       {platformIconId ? (
@@ -247,8 +247,8 @@ export function CategoryPage({ category }: CategoryPageProps) {
                 ))}
               </div>
             ) : (
-              <div className="mt-6 rounded-xl border border-amber-200/70 bg-amber-50/40 p-10 text-center space-y-3">
-                <h2 className="text-lg font-extrabold text-[#1E1B4B]">
+              <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-10 text-center space-y-3">
+                <h2 className="text-lg font-extrabold text-[#0F172A]">
                   No Titles Found in This Section
                 </h2>
                 <p className="text-sm text-slate-600 max-w-md mx-auto">
@@ -257,7 +257,7 @@ export function CategoryPage({ category }: CategoryPageProps) {
                 </p>
                 <Link
                   to="/"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#EA580C] px-4 py-2 text-xs font-bold text-white hover:bg-[#C2410C] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#3730A3] px-4 py-2 text-xs font-bold text-white hover:bg-[#312E81] transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Back to ARNZO Cinema</span>

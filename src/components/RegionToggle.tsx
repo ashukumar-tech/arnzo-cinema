@@ -17,8 +17,8 @@ const LANGUAGES: LanguageFilter[] = [
 
 export function LanguageToggle({ language, onChange }: LanguageToggleProps) {
   return (
-    <div className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-amber-200/80 bg-amber-50/70 px-2 sm:px-2.5 py-1 shrink-0">
-      <Languages className="w-3.5 h-3.5 text-[#EA580C] shrink-0" aria-hidden="true" />
+    <div className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2 sm:px-2.5 py-1 shrink-0">
+      <Languages className="w-3.5 h-3.5 text-[#3730A3] shrink-0" aria-hidden="true" />
       <label htmlFor="arnzo-language-select" className="sr-only">
         Filter by Indian language
       </label>

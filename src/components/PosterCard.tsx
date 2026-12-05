@@ -17,7 +17,7 @@ const PLATFORM_BAR_STYLES: Record<PlatformId, { bg: string; text: string }> = {
   prime: { bg: 'bg-[#00A8E1]', text: 'text-slate-950' },
   sonyliv: { bg: 'bg-[#4F46E5]', text: 'text-white' },
   zee5: { bg: 'bg-[#7C3AED]', text: 'text-white' },
-  theaters: { bg: 'bg-amber-600', text: 'text-white' },
+  theaters: { bg: 'bg-[#1E293B]', text: 'text-white' },
 };
 
 function formatFilteredAction(entry: PlatformEntry): string {
@@ -70,7 +70,7 @@ export function PosterCard({
       <div className="relative w-full overflow-hidden">
         <Link
           to={`/movie/${movie.slug}`}
-          className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#EA580C]"
+          className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3730A3]"
         >
           <PosterArtwork
             movie={movie}
@@ -92,7 +92,7 @@ export function PosterCard({
           <div className="absolute right-2.5 top-2.5">
             <span
               className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono-tabular text-xs font-extrabold shadow-sm ${
-                isFresh ? 'bg-[#EA580C] text-white' : 'bg-amber-500 text-slate-950'
+                isFresh ? 'bg-[#3730A3] text-white' : 'bg-slate-800 text-white'
               }`}
             >
               {isCertified ? (
@@ -111,9 +111,9 @@ export function PosterCard({
           onClick={() => void toggleWatchlist(movie.slug)}
           aria-pressed={saved}
           aria-label={saved ? `Remove ${movie.title} from watchlist` : `Save ${movie.title} to watchlist`}
-          className={`absolute bottom-2.5 right-2.5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] ${
+          className={`absolute bottom-2.5 right-2.5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3] ${
             saved
-              ? 'border-[#EA580C] bg-[#EA580C] text-white shadow-md'
+              ? 'border-[#3730A3] bg-[#3730A3] text-white shadow-md'
               : 'border-white/40 bg-slate-950/70 text-white hover:bg-slate-950/90'
           }`}
         >
@@ -123,13 +123,13 @@ export function PosterCard({
 
       <Link
         to={`/movie/${movie.slug}`}
-        className="flex flex-1 flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#EA580C]"
+        className="flex flex-1 flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3730A3]"
       >
 
         {/* Bottom Metadata: Title, Genre & Territory Rating */}
         <div className="flex flex-1 flex-col justify-between p-3">
           <div>
-            <h3 className="text-sm font-bold text-slate-900 leading-snug line-clamp-1 group-hover:text-[#EA580C] transition-colors">
+            <h3 className="text-sm font-bold text-slate-900 leading-snug line-clamp-1 group-hover:text-[#3730A3] transition-colors">
               {movie.title}
             </h3>
             <div className="mt-1 flex items-center justify-between gap-2 text-xs text-slate-600">

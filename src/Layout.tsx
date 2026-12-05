@@ -32,7 +32,7 @@ function LayoutShell() {
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip bg-[#FFFBF5] text-slate-900">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-[#F8FAFC] text-slate-900">
       <Navbar />
       <main className="flex-1 min-w-0">
         <Outlet />

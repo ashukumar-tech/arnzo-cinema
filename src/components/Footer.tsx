@@ -25,7 +25,7 @@ export function Footer() {
   const { setSearchQuery } = useSite();
 
   return (
-    <footer className="mt-16 bg-[#1E1B4B] text-indigo-100/90 border-t-4 border-[#EA580C]">
+    <footer className="mt-16 bg-[#0F172A] text-slate-300 border-t-4 border-[#3730A3]">
       <div className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand Column */}
@@ -33,13 +33,13 @@ export function Footer() {
             <Link
               to="/"
               onClick={() => setSearchQuery('')}
-              className="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C] rounded-md"
+              className="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-md"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#EA580C] text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#3730A3] text-white">
                 <Ticket className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
               <span className="font-poster text-xl font-extrabold tracking-tight text-white">
-                ARNZO <span className="text-[#FB923C]">CINEMA</span>
+                ARNZO <span className="text-indigo-300">CINEMA</span>
               </span>
             </Link>
             <p className="text-xs font-mono-tabular text-slate-400">cinema.arnzo.com</p>

@@ -126,8 +126,8 @@ export function AdminGuard({ children }: AdminGuardProps) {
   if (!isFirebaseConfigured()) {
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
-        <div className="max-w-lg w-full rounded-2xl border border-amber-200 bg-white p-6 sm:p-8 shadow-sm space-y-4">
-          <div className="flex items-center gap-2.5 text-amber-700">
+        <div className="max-w-lg w-full rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-4">
+          <div className="flex items-center gap-2.5 text-[#3730A3]">
             <AlertTriangle className="w-5 h-5 shrink-0" />
             <h1 className="text-lg font-extrabold text-slate-900">
               Firebase Configuration Required

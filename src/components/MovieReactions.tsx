@@ -189,7 +189,7 @@ export function MovieReactions({ slug }: { slug: string }) {
             onClick={() =>
               openAuthPrompt('Sign in with Google to react to this guide (1 verified vote per user).')
             }
-            className="text-xs font-bold text-[#EA580C] hover:text-[#C2410C] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] rounded"
+            className="text-xs font-bold text-[#3730A3] hover:text-[#312E81] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3] rounded"
           >
             Sign in with Google
           </button>
@@ -197,7 +197,7 @@ export function MovieReactions({ slug }: { slug: string }) {
       </div>
 
       {error && (
-        <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800">
+        <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800">
           {error}
         </p>
       )}
@@ -212,9 +212,9 @@ export function MovieReactions({ slug }: { slug: string }) {
               disabled={submitting}
               onClick={() => handleReact(item.key)}
               aria-pressed={isSelected}
-              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 min-h-[40px] text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] disabled:opacity-60 ${
+              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 min-h-[40px] text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3] disabled:opacity-60 ${
                 isSelected
-                  ? 'border-[#EA580C] bg-red-50 text-[#EA580C]'
+                  ? 'border-[#3730A3] bg-indigo-50 text-[#3730A3]'
                   : 'border-slate-200 bg-slate-50/70 text-slate-800 hover:border-slate-300 hover:bg-slate-100'
               }`}
             >
@@ -222,7 +222,7 @@ export function MovieReactions({ slug }: { slug: string }) {
               <span>{item.label}</span>
               <span
                 className={`rounded-full px-1.5 py-0.5 font-mono-tabular tabular-nums text-[11px] font-extrabold ${
-                  isSelected ? 'bg-[#EA580C]/10 text-[#EA580C]' : 'bg-white text-slate-600'
+                  isSelected ? 'bg-[#3730A3]/10 text-[#3730A3]' : 'bg-white text-slate-600'
                 }`}
               >
                 {counts[item.key]}

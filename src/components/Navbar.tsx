@@ -210,21 +210,21 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-amber-200/70 bg-white/95 backdrop-blur-xs shadow-xs">
-      <div className="h-1 w-full bg-gradient-to-r from-[#EA580C] via-[#F59E0B] to-[#1E1B4B]" />
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-xs shadow-xs">
+      <div className="h-1 w-full bg-gradient-to-r from-[#0F172A] via-[#3730A3] to-[#1E1B4B]" />
       <div className="mx-auto max-w-[1320px] px-3 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-2 sm:gap-4 xl:gap-8">
           {/* Brand Logo Link */}
           <Link
             to="/"
             onClick={handleLinkClick}
-            className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+            className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3]"
           >
-            <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#EA580C] text-white shadow-xs">
+            <span className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#3730A3] text-white shadow-xs">
               <Ticket className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
             </span>
-            <span className="font-poster text-lg sm:text-2xl font-extrabold tracking-tight text-[#1E1B4B]">
-              ARNZO <span className="text-[#EA580C]">CINEMA</span>
+            <span className="font-poster text-lg sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">
+              ARNZO <span className="text-[#3730A3]">CINEMA</span>
             </span>
           </Link>
 
@@ -241,9 +241,9 @@ export function Navbar() {
                   to={item.to}
                   onClick={handleLinkClick}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`whitespace-nowrap shrink-0 py-5 -my-5 border-b-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] ${
+                  className={`whitespace-nowrap shrink-0 py-5 -my-5 border-b-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3] ${
                     isActive
-                      ? 'border-[#EA580C] text-slate-900'
+                      ? 'border-[#3730A3] text-slate-900'
                       : 'border-transparent text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -285,7 +285,7 @@ export function Navbar() {
                       setDesktopDropdownOpen(true);
                     }}
                     aria-label="Clear search"
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center rounded-full text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center rounded-full text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3]"
                   >
                     <X className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -304,13 +304,13 @@ export function Navbar() {
                     <div>
                       <div className="flex items-center justify-between px-3.5 pb-1">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                          <History className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                          <History className="w-3.5 h-3.5 text-[#3730A3]" aria-hidden="true" />
                           <span>Recent Searches</span>
                         </span>
                         <button
                           type="button"
                           onClick={clearSearchHistory}
-                          className="text-[11px] font-semibold text-slate-500 hover:text-[#EA580C] transition-colors focus-visible:outline-none focus-visible:underline"
+                          className="text-[11px] font-semibold text-slate-500 hover:text-[#3730A3] transition-colors focus-visible:outline-none focus-visible:underline"
                         >
                           Clear all
                         </button>
@@ -322,7 +322,7 @@ export function Navbar() {
                             <button
                               type="button"
                               onClick={() => handleSelectQuery(item)}
-                              className="flex flex-1 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+                              className="flex flex-1 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3]"
                             >
                               <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
                               <span className="truncate">{item}</span>
@@ -331,7 +331,7 @@ export function Navbar() {
                               type="button"
                               onClick={() => removeSearchHistoryItem(item)}
                               aria-label={`Remove "${item}" from search history`}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+                              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3]"
                             >
                               <X className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
@@ -344,7 +344,7 @@ export function Navbar() {
                   {matchingTrending.length > 0 && (
                     <div className={matchingHistory.length > 0 ? 'pt-2 border-t border-slate-100' : ''}>
                       <p className="px-3.5 pb-1 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        <TrendingUp className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                        <TrendingUp className="w-3.5 h-3.5 text-[#3730A3]" aria-hidden="true" />
                         <span>Trending Searches</span>
                       </p>
                       <ul>
@@ -353,7 +353,7 @@ export function Navbar() {
                             <button
                               type="button"
                               onClick={() => handleSelectQuery(item.query)}
-                              className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+                              className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3]"
                             >
                               <span className="font-semibold text-slate-800 truncate">
                                 {item.query}
@@ -371,7 +371,7 @@ export function Navbar() {
                   {matchingGenres.length > 0 && (
                     <div className="pt-2 border-t border-slate-100 px-3.5">
                       <p className="pb-1.5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        <Tag className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                        <Tag className="w-3.5 h-3.5 text-[#3730A3]" aria-hidden="true" />
                         <span>Popular Genres</span>
                       </p>
                       <div className="flex flex-wrap gap-1.5">
@@ -380,7 +380,7 @@ export function Navbar() {
                             key={item.genre}
                             type="button"
                             onClick={() => handleSelectQuery(item.genre)}
-                            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-[#EA580C] hover:bg-red-50/60 hover:text-[#EA580C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+                            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-[#3730A3] hover:bg-indigo-50/70 hover:text-[#3730A3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3]"
                           >
                             <span>{item.genre}</span>
                             <span className="font-mono-tabular text-[10px] text-slate-500">
@@ -395,7 +395,7 @@ export function Navbar() {
                   {matchingCategories.length > 0 && (
                     <div className="pt-2 border-t border-slate-100 px-3.5">
                       <p className="pb-1.5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        <Compass className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                        <Compass className="w-3.5 h-3.5 text-[#3730A3]" aria-hidden="true" />
                         <span>Browse Categories</span>
                       </p>
                       <div className="grid grid-cols-2 gap-1.5">
@@ -404,7 +404,7 @@ export function Navbar() {
                             key={cat.to}
                             to={cat.to}
                             onClick={handleLinkClick}
-                            className="inline-flex items-center justify-between gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-[#EA580C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+                            className="inline-flex items-center justify-between gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-[#3730A3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3]"
                           >
                             <span className="truncate">{cat.label}</span>
                             <ArrowUpRight className="w-3 h-3 shrink-0 text-slate-400" aria-hidden="true" />
@@ -428,7 +428,7 @@ export function Navbar() {
                     onClick={() => setAccountMenuOpen((prev) => !prev)}
                     aria-expanded={accountMenuOpen}
                     aria-label="Account menu"
-                    className="inline-flex h-10 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 pl-1.5 pr-2.5 text-xs font-semibold text-slate-800 hover:border-slate-300 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+                    className="inline-flex h-10 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 pl-1.5 pr-2.5 text-xs font-semibold text-slate-800 hover:border-slate-300 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3]"
                   >
                     {currentUser.photoURL ? (
                       <img
@@ -465,7 +465,7 @@ export function Navbar() {
                           onClick={() => setAccountMenuOpen(false)}
                           className="mt-1 flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                         >
-                          <Shield className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                          <Shield className="w-3.5 h-3.5 text-[#3730A3]" aria-hidden="true" />
                           Admin Console
                         </Link>
                       )}
@@ -475,7 +475,7 @@ export function Navbar() {
                           setAccountMenuOpen(false);
                           void signOutUser();
                         }}
-                        className="mt-1 flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#EA580C]"
+                        className="mt-1 flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#3730A3]"
                       >
                         <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                         Sign out
@@ -487,9 +487,9 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => openAuthPrompt('Sign in with Google to vote on guides and sync your watchlist.')}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-800 hover:border-slate-300 hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-800 hover:border-slate-300 hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3]"
                 >
-                  <LogIn className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                  <LogIn className="w-3.5 h-3.5 text-[#3730A3]" aria-hidden="true" />
                   <span>Sign in</span>
                 </button>
               )}
@@ -504,9 +504,9 @@ export function Navbar() {
               }}
               aria-expanded={mobileSearchOpen}
               aria-label="Toggle movie search"
-              className={`md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] ${
+              className={`md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3] ${
                 mobileSearchOpen || searchQuery
-                  ? 'border-[#EA580C] bg-orange-50 text-[#EA580C]'
+                  ? 'border-[#3730A3] bg-indigo-50 text-[#3730A3]'
                   : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
               }`}
             >
@@ -525,7 +525,7 @@ export function Navbar() {
               }}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
-              className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+              className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3730A3]"
             >
               {mobileMenuOpen ? (
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -570,13 +570,13 @@ export function Navbar() {
               <div aria-label="Recent movie searches" className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    <History className="w-3 h-3 text-[#EA580C]" aria-hidden="true" />
+                    <History className="w-3 h-3 text-[#3730A3]" aria-hidden="true" />
                     <span>Recent Searches</span>
                   </span>
                   <button
                     type="button"
                     onClick={clearSearchHistory}
-                    className="text-[11px] font-semibold text-slate-500 hover:text-[#EA580C]"
+                    className="text-[11px] font-semibold text-slate-500 hover:text-[#3730A3]"
                   >
                     Clear
                   </button>
@@ -591,7 +591,7 @@ export function Navbar() {
                       <button
                         type="button"
                         onClick={() => handleSelectQuery(item)}
-                        className="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1.5 hover:text-[#EA580C] transition-colors"
+                        className="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1.5 hover:text-[#3730A3] transition-colors"
                       >
                         <Clock className="w-3 h-3 text-slate-400 shrink-0" aria-hidden="true" />
                         <span>{item}</span>
@@ -613,7 +613,7 @@ export function Navbar() {
             {matchingTrending.length > 0 && (
               <div className="space-y-1.5">
                 <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <TrendingUp className="w-3 h-3 text-[#EA580C]" aria-hidden="true" />
+                  <TrendingUp className="w-3 h-3 text-[#3730A3]" aria-hidden="true" />
                   <span>Trending Searches</span>
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -622,7 +622,7 @@ export function Navbar() {
                       key={item.id}
                       type="button"
                       onClick={() => handleSelectQuery(item.query)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-[#EA580C] hover:text-[#EA580C]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:border-[#3730A3] hover:text-[#3730A3]"
                     >
                       <span>{item.query}</span>
                     </button>
@@ -634,7 +634,7 @@ export function Navbar() {
             {matchingGenres.length > 0 && (
               <div className="space-y-1.5">
                 <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <Tag className="w-3 h-3 text-[#EA580C]" aria-hidden="true" />
+                  <Tag className="w-3 h-3 text-[#3730A3]" aria-hidden="true" />
                   <span>Popular Genres</span>
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -643,7 +643,7 @@ export function Navbar() {
                       key={item.genre}
                       type="button"
                       onClick={() => handleSelectQuery(item.genre)}
-                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#EA580C] hover:text-[#EA580C]"
+                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#3730A3] hover:text-[#3730A3]"
                     >
                       <span>{item.genre}</span>
                     </button>
@@ -655,7 +655,7 @@ export function Navbar() {
             {matchingCategories.length > 0 && (
               <div className="space-y-1.5">
                 <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <Compass className="w-3 h-3 text-[#EA580C]" aria-hidden="true" />
+                  <Compass className="w-3 h-3 text-[#3730A3]" aria-hidden="true" />
                   <span>Browse Categories</span>
                 </p>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -664,7 +664,7 @@ export function Navbar() {
                       key={cat.to}
                       to={cat.to}
                       onClick={handleLinkClick}
-                      className="inline-flex items-center justify-between gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:text-[#EA580C]"
+                      className="inline-flex items-center justify-between gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:text-[#3730A3]"
                     >
                       <span className="truncate">{cat.label}</span>
                       <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-slate-400" aria-hidden="true" />
@@ -690,7 +690,7 @@ export function Navbar() {
                     aria-current={isActive ? 'page' : undefined}
                     className={`rounded-lg border px-3.5 py-2.5 min-h-[44px] inline-flex items-center justify-center text-xs font-semibold whitespace-nowrap ${
                       isActive
-                        ? 'border-[#EA580C] bg-[#EA580C] text-white'
+                        ? 'border-[#3730A3] bg-[#3730A3] text-white'
                         : 'border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-900'
                     }`}
                   >
@@ -716,7 +716,7 @@ export function Navbar() {
                         onClick={handleLinkClick}
                         className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700"
                       >
-                        <Shield className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                        <Shield className="w-3.5 h-3.5 text-[#3730A3]" aria-hidden="true" />
                         Admin
                       </Link>
                     )}
@@ -726,7 +726,7 @@ export function Navbar() {
                         setMobileMenuOpen(false);
                         void signOutUser();
                       }}
-                      className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:text-[#EA580C]"
+                      className="inline-flex min-h-[38px] items-center gap-1 rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:text-[#3730A3]"
                     >
                       <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                       Sign out
@@ -742,7 +742,7 @@ export function Navbar() {
                   }}
                   className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 text-xs font-bold text-slate-800 hover:bg-slate-100"
                 >
-                  <LogIn className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                  <LogIn className="w-3.5 h-3.5 text-[#3730A3]" aria-hidden="true" />
                   Sign in with Google
                 </button>
               )}
