@@ -12,7 +12,6 @@ import {
 import {
   CheckCircle2,
   Copy,
-  Database,
   Download,
   ExternalLink,
   FileJson,
@@ -30,7 +29,6 @@ import { AdminGuard } from '../components/AdminGuard';
 import { AdminMovieEditor, createBlankMovieGuide } from '../components/AdminMovieEditor';
 import { ArnzoCinemaMark } from '../components/BrandLogos';
 import { SeoHead } from '../components/SeoHead';
-import { MOCK_MOVIES } from '../data/mockMovies';
 import { CLOUDFLARE_DEPLOY_HOOK_URL, getFirestoreDb } from '../lib/firebase';
 import { MovieGuide, MovieStatus } from '../types/movie';
 
@@ -223,26 +221,6 @@ function AdminDashboardShell({
     setEditingMovie(copy);
     setIsNewMovie(true);
     setActiveTab('editor');
-  };
-
-  const handleSeedMockMovies = async () => {
-    const db = getFirestoreDb();
-    if (!db) return;
-    setSaving(true);
-    setError(null);
-    try {
-      const batch = writeBatch(db);
-      for (const movie of MOCK_MOVIES) {
-        batch.set(doc(db, CINEMA_COLLECTION, movie.slug), movie);
-      }
-      await batch.commit();
-      await loadMovies();
-      setNotice(`Seeded ${MOCK_MOVIES.length} verified movie guides into Firestore.`);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Seed batch failed.');
-    } finally {
-      setSaving(false);
-    }
   };
 
   const handleBulkImport = async () => {
@@ -451,17 +429,6 @@ function AdminDashboardShell({
 
           {activeTab === 'list' && (
             <div className="flex flex-wrap items-center gap-2">
-              {movies.length === 0 && !loading && (
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={handleSeedMockMovies}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-slate-50"
-                >
-                  <Database className="w-3.5 h-3.5 text-[#DC2626]" />
-                  <span>Seed Initial 10 Movies</span>
-                </button>
-              )}
               <button
                 type="button"
                 onClick={() => {
@@ -545,8 +512,8 @@ function AdminDashboardShell({
                   ) : filteredMovies.length === 0 ? (
                     <tr>
                       <td colSpan={5} className="px-4 py-8 text-center text-slate-500">
-                        No movies found in Firestore. Click &ldquo;Seed Initial 10 Movies&rdquo; or
-                        &ldquo;New Movie Guide&rdquo; to begin.
+                        No movies found in Firestore. Click &ldquo;New Movie Guide&rdquo; or use
+                        &ldquo;Bulk JSON Import / Export&rdquo; to begin.
                       </td>
                     </tr>
                   ) : (
