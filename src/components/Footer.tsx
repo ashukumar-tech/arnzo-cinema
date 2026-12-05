@@ -17,8 +17,8 @@ const PUBLICATION_LINKS = [
 ] as const;
 
 const LEGAL_LINKS = [
-  { label: 'Privacy Policy', to: '/privacy-policy' },
-  { label: 'DMCA Disclaimer', to: '/dmca' },
+  { label: 'Privacy (DPDP Act)', to: '/privacy-policy' },
+  { label: 'Copyright & IT Rules 2021', to: '/grievance-redressal' },
 ] as const;
 
 export function Footer() {
@@ -124,8 +124,8 @@ export function Footer() {
 
         <div className="mt-10 border-t border-slate-800 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
           <p>&copy; {new Date().getFullYear()} ARNZO Media Network. All rights reserved.</p>
-          <div className="flex items-center gap-4">
-            <p>India OTT &amp; theatrical schedules updated December 2026.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p>IT Rules 2021 &amp; DPDP Act 2023 Compliant · Official OTT &amp; CBFC Guides (Zero Piracy).</p>
             <Link to="/admin" className="text-slate-500 hover:text-slate-300 transition-colors">
               Admin
             </Link>

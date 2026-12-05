@@ -232,6 +232,9 @@ export function HomePage() {
                   )}
                 </p>
               </div>
+              <span className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-800">
+                CBFC Verified · Official OTT Only
+              </span>
             </div>
 
             {/* Scrollable Filter Tabs on Mobile */}

@@ -14,10 +14,10 @@ export type ReactionKey = 'mustWatch' | 'worthIt' | 'skip' | 'mindBlown';
 type ReactionCounts = Record<ReactionKey, number>;
 
 const REACTIONS: Array<{ key: ReactionKey; emoji: string; label: string }> = [
-  { key: 'mustWatch', emoji: '🔥', label: 'Must Watch' },
-  { key: 'worthIt', emoji: '👍', label: 'Worth It' },
-  { key: 'skip', emoji: '⏭️', label: 'Skip' },
+  { key: 'mustWatch', emoji: '🔥', label: 'Blockbuster' },
+  { key: 'worthIt', emoji: '👍', label: 'Paisa Vasool' },
   { key: 'mindBlown', emoji: '🤯', label: 'Mind-Blown' },
+  { key: 'skip', emoji: '⏭️', label: 'Skip' },
 ];
 
 const EMPTY_COUNTS: ReactionCounts = {

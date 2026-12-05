@@ -104,6 +104,10 @@ export const routes: RouteRecord[] = [
         element: <EditorialPage pageId="dmca" />,
       },
       {
+        path: 'grievance-redressal',
+        element: <EditorialPage pageId="dmca" />,
+      },
+      {
         path: 'contact',
         element: <EditorialPage pageId="contact" />,
       },
