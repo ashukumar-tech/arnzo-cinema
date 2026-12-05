@@ -7,7 +7,7 @@ import { useSite } from '../context/SiteContext';
 
 export function MovieGuidePage() {
   const { slug } = useParams<{ slug: string }>();
-  const { movies } = useSite();
+  const { movies, moviesLoading } = useSite();
   const movie = useMemo(
     () => (slug ? movies.find((item) => item.slug === slug) : undefined),
     [movies, slug]
@@ -101,6 +101,16 @@ export function MovieGuidePage() {
     };
   }, [movie]);
 
+  if (!movie && moviesLoading) {
+    return (
+      <div className="mx-auto max-w-[960px] px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+        <div className="h-6 w-48 rounded bg-slate-200 animate-pulse" />
+        <div className="h-64 w-full rounded-2xl bg-slate-200 animate-pulse" />
+        <div className="h-32 w-full rounded-xl bg-slate-200 animate-pulse" />
+      </div>
+    );
+  }
+
   if (!movie) {
     return (
       <div className="mx-auto max-w-[760px] px-4 sm:px-6 lg:px-8 py-16 text-center space-y-4">
@@ -108,6 +118,7 @@ export function MovieGuidePage() {
           title="Cinema Guide Not Found — ARNZO Cinema"
           description="Browse verified Indian OTT schedules, CBFC ratings, and ending guides on ARNZO Cinema."
           canonicalPath="/"
+          noIndex
         />
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
           Movie Viewing Guide Not Found
@@ -118,7 +129,7 @@ export function MovieGuidePage() {
         </p>
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-4 py-2 text-xs font-bold text-white hover:bg-[#B91C1C] transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#3730A3] px-4 py-2 text-xs font-bold text-white hover:bg-[#312E81] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Back to ARNZO Cinema</span>

@@ -29,6 +29,7 @@ const MAX_SEARCH_HISTORY_ITEMS = 6;
 
 interface SiteContextValue {
   movies: MovieGuide[];
+  moviesLoading: boolean;
   language: LanguageFilter;
   setLanguage: (language: LanguageFilter) => void;
   searchQuery: string;
@@ -82,6 +83,7 @@ function writeStoredSearchHistory(history: string[]): void {
 
 export function SiteProvider({ children }: { children: ReactNode }) {
   const [movies, setMovies] = useState<MovieGuide[]>(() => getAllMovies());
+  const [moviesLoading, setMoviesLoading] = useState<boolean>(() => isFirebaseConfigured());
   const [language, setLanguage] = useState<LanguageFilter>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
@@ -122,8 +124,11 @@ export function SiteProvider({ children }: { children: ReactNode }) {
           (a, b) => Date.parse(b.updatedAtIso || '') - Date.parse(a.updatedAtIso || '')
         );
         setMovies(liveList);
+        setMoviesLoading(false);
       },
-      () => {}
+      () => {
+        setMoviesLoading(false);
+      }
     );
 
     return () => unsubscribe();
@@ -270,6 +275,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     <SiteContext.Provider
       value={{
         movies,
+        moviesLoading,
         language,
         setLanguage,
         searchQuery,
